@@ -1,0 +1,3453 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIPISMOD-CLUOD - Kho Lưu Trữ, Cluod Phone & 25 Mini Game</title>
+    <style>
+        /* ==================== RESET & NỀN TẢNG TỰ LẬP 100% ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            line-height: 1.45;
+        }
+        body {
+            min-height: 100vh;
+            padding-bottom: 92px;
+            transition: background 0.35s ease;
+        }
+        svg {
+            width: 16px;
+            height: 16px;
+            max-width: 100%;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: transform 0.14s ease, opacity 0.2s ease, background-color 0.2s ease;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        input, select, textarea {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #f8fafc;
+            outline: none;
+            width: 100%;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #6366f1;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== 3 CHẾ ĐỘ GIAO DIỆN ==================== */
+        html[data-theme="normal"] body {
+            background: radial-gradient(circle at top, #1e1b4b 0%, #020617 65%);
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .top-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 800;
+            background: rgba(2, 6, 23, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            padding: 8px 12px;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 850;
+            background: rgba(2, 6, 23, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        }
+
+        /* GIAO DIỆN 2: HIỆN ĐẠI (iOS VIPISMOD EDITION - KHÔNG THANH GIỜ PIN) */
+        html[data-theme="modern"] body {
+            background: linear-gradient(155deg, #090d16 0%, #172554 48%, #0f172a 100%);
+        }
+        html[data-theme="modern"] .card {
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        html[data-theme="modern"] .top-header {
+            background: rgba(15, 23, 42, 0.72);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        html[data-theme="modern"] .bottom-nav {
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        /* GIAO DIỆN 3: RAINBOW (iOS + AURORA RAINBOW) */
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes rainbowBorder {
+            0% { border-color: rgba(244, 63, 94, 0.68); }
+            25% { border-color: rgba(245, 158, 11, 0.68); }
+            50% { border-color: rgba(16, 185, 129, 0.68); }
+            75% { border-color: rgba(56, 189, 248, 0.68); }
+            100% { border-color: rgba(168, 85, 247, 0.68); }
+        }
+        html[data-theme="rainbow"] body {
+            background: linear-gradient(130deg, #1e1b4b, #3b0764, #064e3b, #172554, #4c0519);
+            background-size: 300% 300%;
+            animation: rainbowShift 12s ease infinite;
+        }
+        html[data-theme="rainbow"] .card {
+            background: rgba(15, 23, 42, 0.64);
+            backdrop-filter: blur(22px) saturate(200%);
+            -webkit-backdrop-filter: blur(22px) saturate(200%);
+            border-radius: 24px;
+            border: 1.5px solid rgba(236, 72, 153, 0.65);
+            animation: rainbowBorder 5s linear infinite;
+        }
+        html[data-theme="rainbow"] .bottom-nav {
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.84);
+            border: 1.5px solid rgba(56, 189, 248, 0.65);
+            animation: rainbowBorder 4s linear infinite;
+        }
+        html[data-theme="rainbow"] .brand-title {
+            background: linear-gradient(90deg, #fb7185, #facc15, #4ade80, #38bdf8, #c084fc, #fb7185);
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowShift 3.5s linear infinite;
+        }
+        html[data-theme="rainbow"] .btn-primary {
+            background: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) !important;
+            background-size: 240% 240% !important;
+            animation: rainbowShift 4.5s ease infinite !important;
+            color: #ffffff !important;
+        }
+
+        /* ==================== TIỆN ÍCH BỐ CỤC CHUẨN ==================== */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .main-wrap {
+            padding: 14px 12px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .flex-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (max-width: 768px) {
+            .grid-3, .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 560px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== HEADER & MUSIC BAR ==================== */
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 900;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .badge-sync {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .theme-switcher {
+            display: inline-flex;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 11px;
+            padding: 2px;
+            gap: 2px;
+        }
+        .theme-btn {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #cbd5e1;
+        }
+        .theme-btn.active {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 11px;
+            border-radius: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: #ffffff;
+        }
+        .btn-success {
+            background: #059669;
+            color: #ffffff;
+        }
+        .btn-warning {
+            background: #f59e0b;
+            color: #090d16;
+        }
+        .btn-danger {
+            background: #e11d48;
+            color: #ffffff;
+        }
+        .btn-cyan {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #ffffff;
+        }
+        .btn-dark {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+        }
+
+        .music-strip {
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 13px;
+            background: rgba(30, 27, 75, 0.55);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .music-play-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #4f46e5;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* ==================== BOTTOM NAVIGATION CỐ ĐỊNH DƯỚI ĐÁY ==================== */
+        .dock-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 2px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .dock-grid.has-admin {
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+        .dock-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 2px;
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            min-width: 0;
+        }
+        .dock-item span {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .dock-item.active {
+            background: rgba(99, 102, 241, 0.24);
+            color: #a5b4fc;
+            font-weight: 900;
+        }
+        .dock-item.admin-tab {
+            color: #fbbf24;
+        }
+
+        /* ==================== NÚT CHATBOT AI CỐ ĐỊNH GÓC DƯỚI PHẢI ==================== */
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 76px;
+            right: 14px;
+            z-index: 900;
+            padding: 10px 15px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea, #06b6d4);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            box-shadow: 0 10px 26px rgba(79, 70, 229, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chat-drawer {
+            position: fixed;
+            bottom: 126px;
+            right: 14px;
+            left: 14px;
+            max-width: 390px;
+            margin-left: auto;
+            z-index: 920;
+            background: #0f172a;
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            max-height: 68vh;
+        }
+
+        /* ==================== MODAL & TOAST ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 950;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 460px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #0f172a;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+        .toast-wrap {
+            position: fixed;
+            top: 96px;
+            right: 12px;
+            z-index: 980;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 310px;
+            pointer-events: none;
+        }
+        .toast-item {
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ==================== DANH HIỆU BADGE ==================== */
+        .rank-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+        .rank-normal { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+        .rank-vip { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .rank-pro { background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+        .rank-promax {
+            background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #06b6d4);
+            background-size: 200% 200%;
+            animation: rainbowShift 3s ease infinite;
+            color: #ffffff;
+        }
+
+        /* ==================== CLUOD PHONE VIRTUAL DEVICE ==================== */
+        .cp-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 14px;
+            align-items: start;
+        }
+        @media (max-width: 820px) {
+            .cp-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .phone-chassis {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+            background: #020617;
+            border: 4px solid #1e293b;
+            border-radius: 32px;
+            padding: 10px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+        .phone-screen {
+            border-radius: 22px;
+            min-height: 390px;
+            padding: 12px;
+            background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 55%, #083344 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .app-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .app-tile {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        /* ==================== MINI GAME GRIDS ==================== */
+        .game-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 3px;
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            background: #020617;
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+        }
+        .puzzle-cell {
+            border-radius: 5px;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+        }
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            max-width: 310px;
+            margin: 0 auto;
+        }
+        .memory-card {
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        table.admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        table.admin-table th, table.admin-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid #1e293b;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER TRÊN CÙNG ==================== -->
+    <header class="top-header">
+        <div class="container">
+            <div class="flex-between">
+                <div class="flex-row" style="min-width:0;">
+                    <div class="logo-box">V</div>
+                    <div style="min-width:0;">
+                        <div class="flex-row" style="gap:5px;">
+                            <span class="brand-title">VIPISMOD-CLUOD</span>
+                            <span class="badge-sync">SYNC</span>
+                        </div>
+                        <div style="font-size:10px;color:#94a3b8;">Kho Lưu Trữ, Cluod Phone & Tiện Ích</div>
+                    </div>
+                </div>
+
+                <div class="flex-row" style="justify-content:flex-end;">
+                    <!-- Chuyển đổi 3 giao diện -->
+                    <div class="theme-switcher">
+                        <button type="button" id="themeBtnNormal" class="theme-btn active" onclick="setAppTheme('normal')">Thường</button>
+                        <button type="button" id="themeBtnModern" class="theme-btn" onclick="setAppTheme('modern')">Hiện đại</button>
+                        <button type="button" id="themeBtnRainbow" class="theme-btn" onclick="setAppTheme('rainbow')">Rainbow</button>
+                    </div>
+
+                    <button type="button" class="btn btn-dark btn-sm" onclick="openDeviceInfoModal()">Thiết bị</button>
+
+                    <!-- Khách -->
+                    <div id="guestHeaderActions" class="flex-row" style="gap:5px;">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Đăng nhập</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="openAuthModal('register')">Đăng ký</button>
+                    </div>
+
+                    <!-- Đã đăng nhập -->
+                    <div id="loggedInHeaderActions" class="hidden flex-row" style="gap:5px;">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="switchMainTab('account')">
+                            <strong id="headerUsername">user</strong>
+                            <span id="headerTitleBadge"></span>
+                            <span style="color:#fbbf24;">• <span id="headerPoints">0</span>đ</span>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="handleLogout()">Thoát</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh phát nhạc nền "Ngày Hôm Qua Cô Đơn" -->
+            <div class="music-strip">
+                <div class="flex-row" style="min-width:0;flex:1;">
+                    <button type="button" id="musicPlayBtn" class="music-play-btn" onclick="toggleBackgroundMusic()">▶</button>
+                    <div style="min-width:0;">
+                        <div style="font-size:12px;font-weight:800;color:#e0e7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ngày Hôm Qua Cô Đơn</div>
+                        <div id="musicStatusText" style="font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nhạc nền tích hợp • Bấm ▶ để phát</div>
+                    </div>
+                </div>
+                <div class="flex-row" style="gap:6px;flex-shrink:0;">
+                    <input type="range" id="musicVolumeSlider" min="0" max="1" step="0.05" value="0.35" oninput="setMusicVolume(this.value)" style="width:65px;padding:0;border:none;background:transparent;">
+                    <button type="button" class="btn btn-dark btn-sm" onclick="openMusicSourceModal()">MP3</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH CÁC TAB ==================== -->
+    <main class="container main-wrap">
+
+        <!-- TAB 1: KHO FILE CÔNG KHAI -->
+        <section id="filesSection" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom:10px;">
+                    <div>
+                        <h2 class="brand-title" style="font-size:18px;">Kho Lưu Trữ File Công Khai</h2>
+                        <p style="font-size:12px;color:#94a3b8;">Tự động đồng bộ trên mọi thiết bị — ai truy cập cũng thấy danh sách file Admin chia sẻ.</p>
+                    </div>
+                    <div class="flex-row">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="copyGlobalSyncLink()">Link Đồng Bộ</button>
+                        <button type="button" id="btnAdminUploadFile" class="hidden btn btn-primary btn-sm" onclick="openUploadFileModal()">+ Upload File</button>
+                    </div>
+                </div>
+
+                <div class="flex-between" style="gap:8px;">
+                    <input type="text" id="fileSearchInput" oninput="renderFiles()" placeholder="Tìm kiếm tên file hoặc mô tả..." style="flex:1;min-width:180px;">
+                    <div class="flex-row" style="gap:5px;">
+                        <button type="button" id="catFilterAll" class="btn btn-primary btn-sm" onclick="setFileCategoryFilter('all')">Tất cả</button>
+                        <button type="button" id="catFilterDoc" class="btn btn-dark btn-sm" onclick="setFileCategoryFilter('Tài liệu')">Tài liệu</button>
+                        <button type="button" id="catFilterApp" class="btn btn-dark btn-sm" onclick="setFileCategoryFilter('Phần mềm')">Phần mềm</button>
+                        <button type="button" id="catFilterMedia" class="btn btn-dark btn-sm" onclick="setFileCategoryFilter('Media')">Media</button>
+                        <button type="button" id="catFilterOther" class="btn btn-dark btn-sm" onclick="setFileCategoryFilter('Khác')">Khác</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="filesGridContainer" class="grid-3"></div>
+        </section>
+
+        <!-- TAB 2: PHẦN THƯỞNG (+50 ĐIỂM) -->
+        <section id="rewardsSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+                <div class="flex-between">
+                    <div>
+                        <h2 class="brand-title" style="font-size:18px;">Nhiệm Vụ Phần Thưởng (+50 Điểm)</h2>
+                        <p style="font-size:12px;color:#94a3b8;">Bấm mở link nhiệm vụ rồi quay lại xác nhận để nhận ngay +50 điểm vào tài khoản.</p>
+                    </div>
+                    <button type="button" id="btnAdminAddReward" class="hidden btn btn-warning btn-sm" onclick="openAddRewardModal()">+ Thêm Link Thưởng</button>
+                </div>
+            </div>
+            <div id="rewardsGridContainer" class="grid-2"></div>
+        </section>
+
+        <!-- TAB 3: CLUOD PHONE (HIỂN THỊ TRỰC TIẾP TRÊN WEB & DÁN LINK CHIA SẺ) -->
+        <section id="cloudPhoneSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="flex-between">
+                    <div>
+                        <div class="flex-row">
+                            <h2 class="brand-title" style="font-size:18px;">VIPISMOD Cluod Phone Live</h2>
+                            <span id="cloudPhoneGlobalBadge" class="badge-sync">Trực tuyến: 1. VMOS</span>
+                        </div>
+                        <p style="font-size:12px;color:#94a3b8;">Hiển thị và điều khiển trực tiếp Cloud Phone ngay trên web. Hỗ trợ <strong>Dán Link Chia Sẻ Cluod Phone</strong> (VMOS, VSPhone, UgPhone...).</p>
+                    </div>
+                    <div class="flex-row">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="toggleCloudPhoneAccBar()">Acc Cluod Phone</button>
+                        <button type="button" id="btnCpModeInteractive" class="btn btn-cyan btn-sm" onclick="switchCloudPhoneDisplayMode('interactive')">Màn hình Tương tác</button>
+                        <button type="button" id="btnCpModeEmbed" class="btn btn-dark btn-sm" onclick="switchCloudPhoneDisplayMode('embed')">Khung Link Chia Sẻ</button>
+                    </div>
+                </div>
+
+                <!-- Thanh dán link chia sẻ Cluod Phone -->
+                <div style="background:#020617;border:1px solid rgba(6,182,212,0.35);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+                    <div class="flex-row" style="width:100%;">
+                        <input type="url" id="cpShareLinkInput" placeholder="Dán link chia sẻ Cluod Phone (VMOS / VSPhone / UgPhone)..." style="flex:1;min-width:190px;">
+                        <button type="button" class="btn btn-cyan btn-sm" onclick="pasteAndOpenCloudPhoneLink()">Dán Link Chia Sẻ Cluod Phone</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="openCloudPhoneLinkFromInput()">Mở Ngay</button>
+                    </div>
+                    <div id="cpSavedLinksBar" class="flex-row" style="font-size:11px;"></div>
+                </div>
+
+                <!-- Form nhập Tên & Mật khẩu Acc Cluod Phone -->
+                <form id="cloudPhoneAccBarForm" class="hidden grid-3" onsubmit="handleCloudPhoneLogin(event)" style="background:#020617;padding:10px;border-radius:14px;border:1px solid #334155;">
+                    <input type="text" id="cpAccountNameInput" required minlength="2" maxlength="40" placeholder="Tên tài khoản Cluod Phone...">
+                    <input type="password" id="cpAccountPassInput" required minlength="3" maxlength="50" placeholder="Mật khẩu Cluod Phone...">
+                    <div class="flex-row">
+                        <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Kết Nối Acc</button>
+                        <button type="button" class="btn btn-dark btn-sm" onclick="toggleCloudPhoneAccBar()">Đóng</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="cp-layout">
+                <!-- Màn hình máy ảo hiển thị ngay trên web -->
+                <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="flex-between" style="font-size:12px;">
+                        <strong id="cpActiveEngineTitle" style="color:#67e8f9;">1. VMOS Cloud Android 12 (VIP)</strong>
+                        <span style="color:#94a3b8;">Acc: <strong id="cpLoggedAccountLabel" style="color:#fff;">VIPISMOD-Guest</strong></span>
+                    </div>
+
+                    <div id="cpVirtualPhoneFrame" class="phone-chassis">
+                        <div style="width:70px;height:5px;border-radius:99px;background:#334155;margin:0 auto 8px;"></div>
+
+                        <!-- Chế độ 1: Màn hình tương tác trực tiếp -->
+                        <div id="cpVirtualScreenBg" class="phone-screen" onclick="handleVirtualScreenTap(event)">
+                            <div class="flex-between" style="font-size:10px;color:#a5f3fc;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:6px;">
+                                <span id="cpScreenModelTag">VMOS PRO • 8GB RAM • 60FPS</span>
+                                <span>Âm lượng: <strong id="cpVolumeBadgeText" style="color:#fcd34d;">50%</strong></span>
+                            </div>
+
+                            <div style="background:rgba(0,0,0,0.45);padding:8px;border-radius:12px;margin-top:6px;">
+                                <div class="flex-between" style="font-size:10px;margin-bottom:4px;">
+                                    <span>Mức âm lượng thiết bị</span>
+                                    <strong id="cpVolumePercentLabel" style="color:#38bdf8;">50%</strong>
+                                </div>
+                                <div style="width:100%;height:6px;background:#1e293b;border-radius:99px;overflow:hidden;">
+                                    <div id="cpVolumeBarFill" style="width:50%;height:100%;background:linear-gradient(90deg,#06b6d4,#10b981);transition:width 0.2s;"></div>
+                                </div>
+                            </div>
+
+                            <div class="app-grid-3">
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();launchVirtualCloudApp('Roblox Client VNG')">
+                                    <span style="font-size:18px;">🎮</span><span>Roblox</span>
+                                </button>
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();launchVirtualCloudApp('Auto Script Executor')">
+                                    <span style="font-size:18px;">⚡</span><span>Auto Script</span>
+                                </button>
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();launchVirtualCloudApp('Trình Duyệt Cloud')">
+                                    <span style="font-size:18px;">🌐</span><span>Trình duyệt</span>
+                                </button>
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();launchVirtualCloudApp('Quản Lý Tệp APK')">
+                                    <span style="font-size:18px;">📁</span><span>Tệp APK</span>
+                                </button>
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();launchVirtualCloudApp('Cài Đặt Android')">
+                                    <span style="font-size:18px;">⚙️</span><span>Cài đặt</span>
+                                </button>
+                                <button type="button" class="app-tile" onclick="event.stopPropagation();switchCloudPhoneDisplayMode('embed')">
+                                    <span style="font-size:18px;">🔗</span><span>Mở Link Web</span>
+                                </button>
+                            </div>
+
+                            <div style="background:rgba(2,6,23,0.9);border:1px solid rgba(6,182,212,0.35);border-radius:12px;padding:8px;">
+                                <div class="flex-between" style="font-size:10px;margin-bottom:3px;">
+                                    <span style="color:#38bdf8;font-weight:800;">TRẠNG THÁI & VĂN BẢN:</span>
+                                    <span id="cpRunningAppTag" style="color:#34d399;font-weight:800;">Màn hình chính</span>
+                                </div>
+                                <div id="cpScreenTextOutput" style="font-size:11px;font-family:monospace;color:#6ee7b7;word-break:break-word;">Sẵn sàng điều khiển trực tiếp ngay trên web...</div>
+                            </div>
+                        </div>
+
+                        <!-- Chế độ 2: Nhúng trực tiếp link chia sẻ Cluod Phone -->
+                        <div id="cpEmbedScreenBox" class="hidden" style="border-radius:22px;overflow:hidden;border:1px solid #06b6d4;background:#020617;height:390px;display:flex;flex-direction:column;">
+                            <div class="flex-between" style="padding:6px 8px;background:#0f172a;border-bottom:1px solid #1e293b;font-size:10px;">
+                                <span id="cpEmbedUrlLabel" style="color:#67e8f9;font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:175px;">Chưa dán link</span>
+                                <div class="flex-row" style="gap:4px;">
+                                    <button type="button" class="btn btn-dark btn-sm" style="padding:3px 6px;font-size:10px;" onclick="reloadCloudPhoneIframe()">Tải lại</button>
+                                    <a id="cpEmbedExternalAnchor" href="https://cloud.vsphone.com" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm" style="padding:3px 6px;font-size:10px;">Tab mới</a>
+                                </div>
+                            </div>
+                            <iframe id="cpShareIframe" src="about:blank" allow="clipboard-read; clipboard-write; fullscreen; autoplay" style="width:100%;flex:1;border:0;background:#020617;"></iframe>
+                        </div>
+
+                        <!-- Phím điều hướng Android -->
+                        <div class="flex-between" style="justify-content:space-around;padding-top:8px;font-size:12px;color:#94a3b8;">
+                            <button type="button" onclick="triggerAndroidNavKey('Đa nhiệm')">▢ Đa nhiệm</button>
+                            <button type="button" onclick="triggerAndroidNavKey('Màn hình chính (Home)')">◯ Home</button>
+                            <button type="button" onclick="triggerAndroidNavKey('Quay lại (Back)')">◁ Back</button>
+                        </div>
+                    </div>
+
+                    <!-- Nút chọn 1. VMOS & 2. VS Phone ở dưới -->
+                    <div>
+                        <div style="font-size:11px;font-weight:800;text-align:center;color:#cbd5e1;margin-bottom:6px;">CHỌN NỀN TẢNG CLUOD PHONE:</div>
+                        <div class="grid-2" style="gap:8px;">
+                            <button type="button" id="btnSelectCpVmos" class="btn btn-cyan" onclick="selectCloudPhoneProvider('vmos')">1. VMOS</button>
+                            <button type="button" id="btnSelectCpVsPhone" class="btn btn-dark" onclick="selectCloudPhoneProvider('vsphone')">2. VS Phone</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Bảng 4 nút điều khiển Cluod Phone & Nhật ký -->
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                        <div>
+                            <h3 style="font-size:16px;font-weight:900;">Nút Điều Khiển Cluod Phone</h3>
+                            <p style="font-size:12px;color:#94a3b8;">Điều khiển trực tiếp thiết bị ảo ngay trên trình duyệt.</p>
+                        </div>
+
+                        <div id="cpTextInputDrawer" style="background:#020617;border:1px solid #334155;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;">
+                            <label style="font-size:11px;font-weight:800;color:#67e8f9;">Nhập văn bản gửi vào máy ảo:</label>
+                            <div class="flex-row" style="width:100%;">
+                                <input type="text" id="cpRemoteTextField" maxlength="200" onkeydown="if(event.key==='Enter'){event.preventDefault();sendTextToCloudPhone();}" placeholder="Gõ văn bản cần gửi..." style="flex:1;">
+                                <button type="button" class="btn btn-cyan btn-sm" onclick="sendTextToCloudPhone()">Gửi Chữ</button>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap:8px;">
+                            <button type="button" class="btn btn-primary" onclick="toggleCloudPhoneTextInput()">Nhập văn bản</button>
+                            <button type="button" class="btn btn-success" onclick="adjustCloudPhoneVolume(10)">Tăng âm lượng</button>
+                            <button type="button" class="btn btn-warning" onclick="adjustCloudPhoneVolume(-10)">Giảm âm lượng</button>
+                            <button type="button" class="btn btn-danger" onclick="exitCloudPhoneSession()">Thoát máy</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                        <div class="flex-between">
+                            <strong style="font-size:12px;color:#cbd5e1;">NHẬT KÝ ĐIỀU KHIỂN</strong>
+                            <button type="button" style="font-size:11px;color:#94a3b8;" onclick="clearCloudPhoneLogs()">Xóa log</button>
+                        </div>
+                        <div id="cpActionLogList" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: XẾP HẠNG ĐIỂM & DANH HIỆU -->
+        <section id="rankingSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+                <h2 class="brand-title" style="font-size:18px;">Bảng Xếp Hạng Điểm & Danh Hiệu</h2>
+                <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">Vinh danh Top thành viên dẫn đầu điểm số trên VIPISMOD-CLUOD.</p>
+                <div id="rankingPodiumContainer" class="grid-3"></div>
+            </div>
+            <div class="card">
+                <h3 style="font-size:13px;font-weight:800;margin-bottom:10px;color:#cbd5e1;">DANH SÁCH TOÀN BỘ THÀNH VIÊN</h3>
+                <div id="rankingFullList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: MỤC KHÁC (25 MINI GAME CÓ NHẠC RIÊNG, GHÉP ĐÔI, SHARE SCRIPT, ROBLOX) -->
+        <section id="otherSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                    <h2 class="brand-title" style="font-size:18px;">Tiện Ích & 25 Mini Game VIPISMOD</h2>
+                    <p style="font-size:12px;color:#94a3b8;">6 game chính + 19 trò chơi mở rộng có giai điệu nhạc nền riêng từng trò, Ghép Đôi, Share Script và Roblox Client.</p>
+                </div>
+                <div class="grid-4" style="gap:6px;">
+                    <button type="button" id="otherTabBtnGames" class="btn btn-primary btn-sm" onclick="switchOtherSubTab('games')">Mini Game (25)</button>
+                    <button type="button" id="otherTabBtnLove" class="btn btn-dark btn-sm" onclick="switchOtherSubTab('love')">Ghép Đôi</button>
+                    <button type="button" id="otherTabBtnScript" class="btn btn-dark btn-sm" onclick="switchOtherSubTab('script')">Share Script</button>
+                    <button type="button" id="otherTabBtnRoblox" class="btn btn-dark btn-sm" onclick="switchOtherSubTab('roblox')">Roblox Client</button>
+                </div>
+            </div>
+
+            <!-- 5.1 MINI GAME -->
+            <div id="otherGamesPanel" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card flex-between">
+                    <div>
+                        <div style="font-size:10px;font-weight:800;color:#67e8f9;">NHẠC NỀN MINI GAME RIÊNG BIỆT</div>
+                        <strong id="activeGameMusicLabel" style="font-size:12px;">Giai điệu: Nhạc Thư Giãn Xếp Khối</strong>
+                    </div>
+                    <div class="flex-row">
+                        <button type="button" id="btnToggleGameSfx" class="btn btn-success btn-sm" onclick="toggleGameAudioEnabled()">Nhạc Game: BẬT</button>
+                        <button type="button" class="btn btn-warning btn-sm" onclick="pickRandomAnyGame()">Ngẫu Nhiên 1 Trò</button>
+                    </div>
+                </div>
+
+                <!-- 6 Game Chính -->
+                <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                    <strong style="font-size:11px;color:#a5b4fc;">6 TỰA GAME CHÍNH:</strong>
+                    <div class="game-chips">
+                        <button type="button" id="btnSelectGamePuzzle" class="btn btn-primary btn-sm" onclick="switchMiniGame('puzzle')">Lắp Ghép Vô Tận</button>
+                        <button type="button" id="btnSelectGameFishing" class="btn btn-dark btn-sm" onclick="switchMiniGame('fishing')">Câu Cá Vạn Cân</button>
+                        <button type="button" id="btnSelectGameGD" class="btn btn-dark btn-sm" onclick="switchMiniGame('gd')">Geometry Dash</button>
+                        <button type="button" id="btnSelectGameSnake" class="btn btn-dark btn-sm" onclick="switchMiniGame('snake')">Rắn Săn Mồi</button>
+                        <button type="button" id="btnSelectGameMines" class="btn btn-dark btn-sm" onclick="switchMiniGame('mines')">Dò Mìn Kho Báu</button>
+                        <button type="button" id="btnSelectGameMemory" class="btn btn-dark btn-sm" onclick="switchMiniGame('memory')">Lật Thẻ Trí Nhớ</button>
+                    </div>
+                </div>
+
+                <!-- 19 Trò Chơi Mở Rộng -->
+                <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                    <strong style="font-size:11px;color:#fcd34d;">19 TRÒ CHƠI MỞ RỘNG (TỔNG 25 GAME):</strong>
+                    <div id="random19GamesBar" class="game-chips"></div>
+                </div>
+
+                <!-- GAME 1: LẮP GHÉP VÔ TẬN -->
+                <div id="miniGamePuzzleBox" class="card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="flex-between">
+                        <div>
+                            <strong style="font-size:15px;color:#a5b4fc;">Lắp Ghép Khối Vô Tận</strong>
+                            <span id="puzzleStageLabel" class="rank-badge rank-vip" style="margin-left:6px;">Vòng 1</span>
+                            <p style="font-size:11px;color:#94a3b8;margin-top:2px;">Đạt điểm mục tiêu sẽ tự động sinh vòng mới ngẫu nhiên & cộng điểm thưởng!</p>
+                        </div>
+                        <button type="button" class="btn btn-dark btn-sm" onclick="resetBlockPuzzle(true)">Chơi lại Vòng 1</button>
+                    </div>
+                    <div style="font-size:12px;font-weight:800;" class="flex-between">
+                        <span>Điểm vòng: <strong id="puzzleScoreVal" style="color:#fbbf24;">0</strong> / <strong id="puzzleTargetVal" style="color:#34d399;">120</strong></span>
+                        <span>Thưởng qua vòng: <strong style="color:#fcd34d;">+<span id="puzzleRewardVal">15</span>đ</strong></span>
+                    </div>
+                    <div id="puzzleBoardGrid" class="puzzle-board"></div>
+                    <div id="puzzleTrayGrid" class="grid-3" style="max-width:310px;margin:0 auto;width:100%;"></div>
+                </div>
+
+                <!-- GAME 2: CÂU CÁ VẠN CÂN (ĐỊNH HẢI THẦN CHÂM + VECTOR HEADPOP) -->
+                <div id="miniGameFishingBox" class="hidden card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="flex-between">
+                        <div>
+                            <strong style="font-size:15px;color:#fcd34d;">Câu Cá Vạn Cân • Định Hải Thần Châm</strong>
+                            <p style="font-size:11px;color:#94a3b8;">Bấm vào biển để xoay cần tấn công thủy quái Leviathan, Tiamat! Chạm nhân vật để bật Vector Headpop.</p>
+                        </div>
+                        <div class="flex-row">
+                            <button type="button" id="btnRodNormal" class="btn btn-primary btn-sm" onclick="setFishingRodMode('normal')">Thường</button>
+                            <button type="button" id="btnRodGolden" class="btn btn-dark btn-sm" onclick="setFishingRodMode('golden')">Kim Quang</button>
+                            <button type="button" class="btn btn-dark btn-sm" onclick="cycleFishingWeather()"><span id="fishingWeatherLabel">Mưa Bão</span></button>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="align-items:center;">
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <canvas id="fishingGameCanvas" width="600" height="320" style="width:100%;height:240px;border-radius:16px;border:1px solid #334155;background:#020617;cursor:pointer;"></canvas>
+                            <div style="background:#020617;padding:10px;border-radius:14px;border:1px solid #1e293b;">
+                                <div class="flex-between" style="font-size:12px;margin-bottom:5px;">
+                                    <strong id="fishTargetName">Cá Chép Hoàng Kim</strong>
+                                    <span style="color:#fb7185;font-weight:800;"><span id="fishCurrentHp">400</span> / <span id="fishMaxHp">400</span> HP</span>
+                                </div>
+                                <div style="width:100%;height:10px;background:#1e293b;border-radius:99px;overflow:hidden;">
+                                    <div id="fishHpBarFill" style="width:100%;height:100%;background:linear-gradient(90deg,#e11d48,#f59e0b);"></div>
+                                </div>
+                                <div class="flex-between" style="margin-top:8px;font-size:11px;">
+                                    <span>Đã thu phục: <strong id="fishCaughtCount" style="color:#34d399;">0</strong> con</span>
+                                    <button type="button" class="btn btn-warning btn-sm" onclick="strikeFishingRod(true)">XOAY CẦN ĐÁNH MẠNH!</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#020617;border:1px solid rgba(245,158,11,0.35);border-radius:16px;padding:12px;text-align:center;">
+                            <div style="font-size:10px;font-weight:800;color:#fcd34d;margin-bottom:4px;">INTERACTIVE VECTOR HEADPOP</div>
+                            <div id="vectorHeadpopStage" onclick="triggerVectorHeadpopImpulse()" onmousemove="handleVectorHeadpopHover(event)" style="width:170px;height:170px;margin:0 auto;cursor:pointer;">
+                                <svg viewBox="0 0 220 220" style="width:100%;height:100%;overflow:visible;">
+                                    <path d="M55 135 Q30 175 45 198 L175 198 Q190 175 165 135 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                                    <rect x="76" y="132" width="68" height="62" rx="14" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+                                    <text x="110" y="172" text-anchor="middle" fill="#cbd5e1" font-size="24" font-weight="900">靓</text>
+                                    <path d="M78 132 Q110 148 142 132 L134 146 Q110 156 86 146 Z" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+                                    <g id="vecHeadGroup" transform="translate(110, 92)">
+                                        <path d="M-46 -8 C-62 -22, -55 -48, -32 -46 C-36 -66, -12 -74, 0 -58 C12 -74, 36 -66, 32 -46 C55 -48, 62 -22, 46 -8 C58 6, 44 24, 32 16 L-32 16 C-44 24, -58 6, -46 -8 Z" fill="#0f172a"/>
+                                        <ellipse cx="0" cy="2" rx="34" ry="30" fill="#d6a28c" stroke="#1e293b" stroke-width="2"/>
+                                        <path d="M-34 -10 L-18 4 L-8 -12 L2 5 L12 -11 L24 3 L34 -10 C30 -32, -30 -32, -34 -10 Z" fill="#0f172a"/>
+                                        <ellipse cx="-14" cy="6" rx="6" ry="5" fill="#ffffff"/>
+                                        <circle id="vecEyeLeft" cx="-14" cy="6" r="3.2" fill="#1e293b"/>
+                                        <ellipse cx="14" cy="6" rx="6" ry="5" fill="#ffffff"/>
+                                        <circle id="vecEyeRight" cx="14" cy="6" r="3.2" fill="#1e293b"/>
+                                        <path d="M-6 19 Q0 17 6 19" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+                                        <g id="vecCrownGroup" transform="translate(0, -48)">
+                                            <polygon points="-22,12 -26,-8 -10,2 0,-14 10,2 26,-8 22,12" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div style="font-size:11px;color:#cbd5e1;margin-top:4px;">Chạm nhân vật để bật nảy lò xo!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME 3: GEOMETRY DASH -->
+                <div id="miniGameGDBox" class="hidden card" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="flex-between">
+                        <div>
+                            <strong style="font-size:15px;color:#67e8f9;">Geometry Dash • 4 Cấp Độ</strong>
+                            <p style="font-size:11px;color:#94a3b8;">Chạm khung game hoặc bấm Space để nhảy qua gai nhọn.</p>
+                        </div>
+                        <div class="flex-row">
+                            <button type="button" id="gdLvlBtn0" class="btn btn-cyan btn-sm" onclick="selectGDLevel(0)">1. Khởi Đầu</button>
+                            <button type="button" id="gdLvlBtn1" class="btn btn-dark btn-sm" onclick="selectGDLevel(1)">2. Neon</button>
+                            <button type="button" id="gdLvlBtn2" class="btn btn-dark btn-sm" onclick="selectGDLevel(2)">3. Hỏa Ngục</button>
+                            <button type="button" id="gdLvlBtn3" class="btn btn-dark btn-sm" onclick="selectGDLevel(3)">4. Vạn Cân</button>
+                        </div>
+                    </div>
+                    <div class="flex-between" style="font-size:12px;">
+                        <span>Cấp độ: <strong id="gdLevelTitle">Khởi Đầu</strong></span>
+                        <span>Tiến độ: <strong id="gdProgressText" style="color:#34d399;">0%</strong></span>
+                    </div>
+                    <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid #334155;">
+                        <canvas id="gdGameCanvas" width="600" height="240" style="width:100%;height:220px;display:block;background:#020617;cursor:pointer;"></canvas>
+                        <div id="gdStartOverlay" style="position:absolute;inset:0;background:rgba(2,6,23,0.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;">
+                            <strong id="gdOverlayStatus" style="font-size:14px;">Sẵn sàng chinh phục đường đua Neon!</strong>
+                            <button type="button" class="btn btn-cyan" onclick="startGDRun()">BẮT ĐẦU CHẠY</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME 4: RẮN SĂN MỒI -->
+                <div id="miniGameSnakeBox" class="hidden card" style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+                    <div class="flex-between" style="width:100%;">
+                        <strong style="font-size:15px;color:#34d399;">Rắn Săn Mồi Neon (+10đ mỗi 5 ngọc)</strong>
+                        <div class="flex-row">
+                            <span style="font-size:12px;">Điểm: <strong id="snakeScoreLabel">0</strong></span>
+                            <button type="button" class="btn btn-success btn-sm" onclick="startSnakeGame()">Bắt Đầu</button>
+                        </div>
+                    </div>
+                    <canvas id="snakeCanvas" width="320" height="320" style="width:100%;max-width:300px;aspect-ratio:1/1;background:#020617;border-radius:16px;border:1px solid #334155;"></canvas>
+                    <div style="display:grid;grid-template-columns:repeat(3,48px);gap:6px;">
+                        <div></div>
+                        <button type="button" class="btn btn-dark" onclick="changeSnakeDir(0,-1)">▲</button>
+                        <div></div>
+                        <button type="button" class="btn btn-dark" onclick="changeSnakeDir(-1,0)">◀</button>
+                        <button type="button" class="btn btn-dark" onclick="changeSnakeDir(0,1)">▼</button>
+                        <button type="button" class="btn btn-dark" onclick="changeSnakeDir(1,0)">▶</button>
+                    </div>
+                </div>
+
+                <!-- GAME 5: DÒ MÌN -->
+                <div id="miniGameMinesBox" class="hidden card" style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+                    <div class="flex-between" style="width:100%;">
+                        <strong style="font-size:15px;color:#fcd34d;">Dò Mìn Kho Báu (+25 điểm)</strong>
+                        <div class="flex-row">
+                            <button type="button" id="btnToggleFlagMode" class="btn btn-dark btn-sm" onclick="toggleMinesFlag()"><span>Cắm cờ: TẮT</span></button>
+                            <button type="button" class="btn btn-warning btn-sm" onclick="initMinesGame()">Ván Mới</button>
+                        </div>
+                    </div>
+                    <div style="font-size:12px;">Bom: <strong id="minesBombsLeft" style="color:#fb7185;">10</strong> • An toàn: <strong id="minesOpenedSafe" style="color:#34d399;">0</strong>/54</div>
+                    <div id="minesBoardGrid" class="puzzle-board"></div>
+                </div>
+
+                <!-- GAME 6: LẬT THẺ TRÍ NHỚ -->
+                <div id="miniGameMemoryBox" class="hidden card" style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+                    <div class="flex-between" style="width:100%;">
+                        <strong style="font-size:15px;color:#e879f9;">Lật Thẻ Trí Nhớ (+20 điểm)</strong>
+                        <div class="flex-row">
+                            <span style="font-size:12px;">Lượt: <strong id="memoryMovesLabel">0</strong></span>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="initMemoryGame()">Trộn Mới</button>
+                        </div>
+                    </div>
+                    <div id="memoryBoardGrid" class="memory-grid" style="width:100%;"></div>
+                </div>
+
+                <!-- KHUNG 19 TRÒ CHƠI MỞ RỘNG -->
+                <div id="miniGameExtendedBox" class="hidden card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="flex-between">
+                        <div>
+                            <strong id="extGameTitle" style="font-size:16px;">Tên Trò Chơi</strong>
+                            <p id="extGameSubtitle" style="font-size:12px;color:#94a3b8;">Mô tả trò chơi</p>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="restartActiveExtendedGame()">Chơi Lại</button>
+                    </div>
+                    <div id="extGameArena" style="min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;"></div>
+                </div>
+            </div>
+
+            <!-- 5.2 GHÉP ĐÔI -->
+            <div id="otherLovePanel" class="hidden grid-2">
+                <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                    <h3 style="font-size:16px;font-weight:900;">Máy Đo Tỷ Lệ Ghép Đôi</h3>
+                    <form onsubmit="handleLoveMatchSubmit(event)" style="display:flex;flex-direction:column;gap:8px;">
+                        <input type="text" id="loveName1" required maxlength="40" placeholder="Tên của bạn...">
+                        <input type="text" id="loveName2" required maxlength="40" placeholder="Tên người ấy...">
+                        <button type="submit" class="btn btn-primary">Ghép Đôi Ngay</button>
+                    </form>
+                    <div id="loveResultBox" class="hidden" style="background:#020617;padding:12px;border-radius:14px;text-align:center;">
+                        <strong id="lovePairTitle" style="color:#f472b6;"></strong>
+                        <div id="lovePercentDisplay" style="font-size:32px;font-weight:900;color:#fb7185;">0%</div>
+                        <p id="loveCommentText" style="font-size:12px;color:#cbd5e1;"></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4 style="font-size:13px;font-weight:800;margin-bottom:8px;">LỊCH SỬ GHÉP ĐÔI</h4>
+                    <div id="loveHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;"></div>
+                </div>
+            </div>
+
+            <!-- 5.3 SHARE SCRIPT -->
+            <div id="otherScriptPanel" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card flex-between">
+                    <div>
+                        <h3 style="font-size:16px;font-weight:900;">Cộng Đồng Share Script</h3>
+                        <p style="font-size:12px;color:#94a3b8;">Thành viên & Admin có thể chia sẻ Script và tự đặt điểm mở khóa.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openPostScriptModal()">+ Đăng Script</button>
+                </div>
+                <div id="scriptsGridContainer" class="grid-2"></div>
+            </div>
+
+            <!-- 5.4 ROBLOX CLIENT -->
+            <div id="otherRobloxPanel" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card flex-between">
+                    <div>
+                        <h3 style="font-size:16px;font-weight:900;">Kho Tải Roblox Client</h3>
+                        <p style="font-size:12px;color:#94a3b8;">Cập nhật liên tục Android APK, iOS IPA và Windows PC.</p>
+                    </div>
+                    <button type="button" id="btnAdminAddRoblox" class="hidden btn btn-success btn-sm" onclick="openAddRobloxModal()">+ Up Client</button>
+                </div>
+                <div id="robloxGridContainer" class="grid-3"></div>
+            </div>
+        </section>
+
+        <!-- TAB 6: HỖ TRỢ (TIKTOK, DISCORD, TELEGRAM) -->
+        <section id="supportSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+                <h2 class="brand-title" style="font-size:18px;">Trung Tâm Hỗ Trợ VIPISMOD-CLUOD</h2>
+                <p style="font-size:12px;color:#94a3b8;">Liên hệ trực tiếp qua 3 kênh chính thức bên dưới hoặc mở Chatbot AI ngay trên web.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div>
+                        <span class="rank-badge rank-vip">1. TikTok</span>
+                        <h3 style="font-size:16px;font-weight:900;margin-top:6px;">h.phongkkk123</h3>
+                        <p style="font-size:12px;color:#94a3b8;">Trang TikTok chính thức hỗ trợ thành viên.</p>
+                    </div>
+                    <div class="flex-row">
+                        <a href="https://www.tiktok.com/@h.phongkkk123" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">Mở TikTok</a>
+                        <button type="button" class="btn btn-dark btn-sm" onclick="copyTextValue('h.phongkkk123', 'Đã sao chép TikTok: h.phongkkk123')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div>
+                        <span class="rank-badge rank-pro">2. Discord</span>
+                        <h3 style="font-size:16px;font-weight:900;margin-top:6px;">kinkk</h3>
+                        <p style="font-size:12px;color:#94a3b8;">Tài khoản Discord hỗ trợ trực tiếp.</p>
+                    </div>
+                    <div class="flex-row">
+                        <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">Mở Discord</a>
+                        <button type="button" class="btn btn-dark btn-sm" onclick="copyTextValue('kinkk', 'Đã sao chép Discord: kinkk')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div>
+                        <span class="rank-badge rank-promax">3. Telegram</span>
+                        <h3 style="font-size:16px;font-weight:900;margin-top:6px;">vipismod</h3>
+                        <p style="font-size:12px;color:#94a3b8;">Kênh Telegram chính thức @vipismod.</p>
+                    </div>
+                    <div class="flex-row">
+                        <a href="https://t.me/vipismod" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm" style="flex:1;">Mở Telegram</a>
+                        <button type="button" class="btn btn-dark btn-sm" onclick="copyTextValue('vipismod', 'Đã sao chép Telegram: vipismod')">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: THÔNG TIN TÀI KHOẢN -->
+        <section id="accountSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div id="accountGuestCard" class="card" style="text-align:center;padding:24px 16px;">
+                <h2 style="font-size:18px;font-weight:900;margin-bottom:6px;">Thông Tin Tài Khoản</h2>
+                <p style="font-size:12px;color:#94a3b8;margin-bottom:14px;">Bạn đang dùng chế độ Khách. Tạo tài khoản mới để nhận ngay <strong>+50 điểm khởi đầu</strong>!</p>
+                <div class="flex-row" style="justify-content:center;">
+                    <button type="button" class="btn btn-primary" onclick="openAuthModal('login')">Đăng nhập</button>
+                    <button type="button" class="btn btn-success" onclick="openAuthModal('register')">Tạo tài khoản (+50đ)</button>
+                </div>
+            </div>
+
+            <div id="accountProfileCard" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="flex-between">
+                        <div class="flex-row">
+                            <div id="accAvatarLetter" class="logo-box" style="width:44px;height:44px;font-size:18px;">U</div>
+                            <div>
+                                <div class="flex-row">
+                                    <strong id="accProfileUsername" style="font-size:17px;">username</strong>
+                                    <span id="accProfileTitleBadge"></span>
+                                </div>
+                                <div style="font-size:11px;color:#94a3b8;"><span id="accProfileRole">Thành viên</span> • <span id="accProfileCreated">--</span></div>
+                            </div>
+                        </div>
+                        <div class="flex-row">
+                            <button type="button" class="btn btn-dark btn-sm" onclick="openDeviceInfoModal()">Thiết bị</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="handleLogout()">Đăng xuất</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-4">
+                        <div style="background:#020617;padding:10px;border-radius:12px;">
+                            <div style="font-size:11px;color:#94a3b8;">Số dư điểm</div>
+                            <strong id="accProfilePoints" style="font-size:18px;color:#fbbf24;">0</strong>
+                        </div>
+                        <div style="background:#020617;padding:10px;border-radius:12px;">
+                            <div style="font-size:11px;color:#94a3b8;">Danh hiệu</div>
+                            <div id="accProfileTitleDetail" style="margin-top:4px;"></div>
+                        </div>
+                        <div style="background:#020617;padding:10px;border-radius:12px;">
+                            <div style="font-size:11px;color:#94a3b8;">Link đã mở</div>
+                            <strong id="accProfileUnlocked" style="font-size:18px;color:#34d399;">0</strong>
+                        </div>
+                        <div style="background:#020617;padding:10px;border-radius:12px;">
+                            <div style="font-size:11px;color:#94a3b8;">Nhiệm vụ</div>
+                            <strong id="accProfileClaimed" style="font-size:18px;color:#38bdf8;">0</strong>
+                        </div>
+                    </div>
+                    <div id="accProfileDeviceSummary" style="font-size:11px;color:#cbd5e1;background:#020617;padding:8px 10px;border-radius:10px;"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size:13px;font-weight:800;margin-bottom:8px;">LỊCH SỬ BIẾN ĐỘNG ĐIỂM</h3>
+                    <div id="accPointHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 8: ADMIN PANEL -->
+        <section id="adminPanelSection" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="flex-between">
+                    <div>
+                        <h2 class="brand-title" style="font-size:18px;">Bảng Điều Khiển Admin Panel</h2>
+                        <p style="font-size:12px;color:#94a3b8;">Cộng/trừ điểm, cấp danh hiệu (Bình thường, VIP, Pro, Pro Max) và quản lý thành viên.</p>
+                    </div>
+                    <button type="button" class="btn btn-dark btn-sm" onclick="renderAdminPanel()">Tải lại</button>
+                </div>
+
+                <div class="grid-3" style="background:#020617;padding:10px;border-radius:14px;">
+                    <div class="flex-row">
+                        <input type="number" id="adminBulkPointsInput" value="50" min="1" style="width:80px;">
+                        <button type="button" class="btn btn-success btn-sm" onclick="adminBulkAdjustPoints(1)">+ Điểm</button>
+                        <button type="button" class="btn btn-warning btn-sm" onclick="adminBulkAdjustPoints(-1)">- Điểm</button>
+                    </div>
+                    <div class="flex-row">
+                        <select id="adminBulkTitleSelect" style="flex:1;">
+                            <option value="normal">Bình thường</option>
+                            <option value="vip">VIP</option>
+                            <option value="pro">Pro</option>
+                            <option value="promax">Pro Max</option>
+                        </select>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="adminBulkAssignTitle()">Cấp danh hiệu</button>
+                    </div>
+                    <div class="flex-row" style="justify-content:flex-end;">
+                        <button type="button" class="btn btn-danger btn-sm" onclick="adminBulkDeleteAccounts()">Xóa đã chọn</button>
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30px;"><input type="checkbox" id="adminSelectAllCheckbox" onchange="toggleSelectAllMembers(this.checked)" style="width:auto;"></th>
+                                <th>Tài khoản</th>
+                                <th>Danh hiệu</th>
+                                <th>Điểm</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMembersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== NÚT CHATBOT AI CỐ ĐỊNH GÓC DƯỚI PHẢI ==================== -->
+    <button type="button" class="floating-chat-btn" onclick="toggleChatDrawer()">
+        <span>🤖</span>
+        <span>Chat & Bot AI</span>
+    </button>
+
+    <!-- CỬA SỔ CHATBOT AI & CHAT CỘNG ĐỒNG -->
+    <div id="liveChatDrawer" class="hidden chat-drawer">
+        <div style="padding:12px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;">
+            <div class="flex-between" style="margin-bottom:8px;">
+                <strong id="chatHeaderTitle" style="font-size:13px;">Chatbot AI VIPISMOD-CLUOD</strong>
+                <button type="button" style="color:#fff;font-weight:900;padding:2px 6px;" onclick="toggleChatDrawer()">✕</button>
+            </div>
+            <div class="grid-2" style="gap:6px;">
+                <button type="button" id="chatModeBtnBot" class="btn btn-sm" style="background:#fff;color:#4f46e5;" onclick="switchChatMode('bot')">Bot AI Tự Động</button>
+                <button type="button" id="chatModeBtnCommunity" class="btn btn-sm" style="background:rgba(0,0,0,0.25);color:#fff;" onclick="switchChatMode('community')">Chat Cộng Đồng</button>
+            </div>
+        </div>
+
+        <div id="botMessagesContainer" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:190px;"></div>
+
+        <div id="botQuickSuggestions" class="flex-row" style="padding:6px 10px;background:#020617;border-top:1px solid #1e293b;overflow-x:auto;flex-wrap:nowrap;">
+            <button type="button" class="btn btn-dark btn-sm" style="white-space:nowrap;" onclick="sendQuickBotQuestion('Hướng dẫn dùng Cluod Phone')">Cluod Phone</button>
+            <button type="button" class="btn btn-dark btn-sm" style="white-space:nowrap;" onclick="sendQuickBotQuestion('Xem điểm và danh hiệu của tôi')">Điểm & Danh hiệu</button>
+            <button type="button" class="btn btn-dark btn-sm" style="white-space:nowrap;" onclick="sendQuickBotQuestion('Cách kiếm thêm điểm')">Kiếm điểm</button>
+        </div>
+
+        <div id="communityMessagesContainer" class="hidden" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:190px;"></div>
+
+        <form onsubmit="handleChatSubmit(event)" class="flex-row" style="padding:8px;background:#020617;border-top:1px solid #1e293b;flex-wrap:nowrap;">
+            <input type="text" id="chatTextInput" maxlength="300" placeholder="Hỏi Bot AI..." style="flex:1;">
+            <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+        </form>
+    </div>
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI ĐÁY MÀN HÌNH ==================== -->
+    <nav class="bottom-nav">
+        <div id="bottomDockGrid" class="dock-grid">
+            <button type="button" id="dockBtnFiles" class="dock-item active" onclick="switchMainTab('files')">
+                <div>📁</div><span>Kho File</span>
+            </button>
+            <button type="button" id="dockBtnRewards" class="dock-item" onclick="switchMainTab('rewards')">
+                <div>🎁</div><span>Thưởng</span>
+            </button>
+            <button type="button" id="dockBtnCloudPhone" class="dock-item" onclick="switchMainTab('cloudphone')" style="color:#38bdf8;">
+                <div>📱</div><span>Cluod Phone</span>
+            </button>
+            <button type="button" id="dockBtnRanking" class="dock-item" onclick="switchMainTab('ranking')">
+                <div>🏆</div><span>Xếp Hạng</span>
+            </button>
+            <button type="button" id="dockBtnOther" class="dock-item" onclick="switchMainTab('other')">
+                <div>🎮</div><span>Khác</span>
+            </button>
+            <button type="button" id="dockBtnSupport" class="dock-item" onclick="switchMainTab('support')">
+                <div>🎧</div><span>Hỗ Trợ</span>
+            </button>
+            <button type="button" id="dockBtnAccount" class="dock-item" onclick="switchMainTab('account')">
+                <div>👤</div><span>Tài Khoản</span>
+            </button>
+            <button type="button" id="dockBtnAdmin" class="hidden dock-item admin-tab" onclick="switchMainTab('admin')">
+                <div>🛡️</div><span>Admin</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== CÁC MODAL CHỨC NĂNG ==================== -->
+    <div id="authModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="flex-between">
+                <strong id="authModalTitle" style="font-size:16px;">Đăng Nhập VIPISMOD-CLUOD</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeAuthModal()">✕</button>
+            </div>
+            <div class="grid-2" style="gap:6px;">
+                <button type="button" id="authTabLoginBtn" class="btn btn-primary btn-sm" onclick="switchAuthTab('login')">Đăng nhập</button>
+                <button type="button" id="authTabRegisterBtn" class="btn btn-dark btn-sm" onclick="switchAuthTab('register')">Tạo tài khoản</button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <input type="text" id="authUsernameInput" required minlength="3" maxlength="30" placeholder="Tên đăng nhập...">
+                <input type="password" id="authPasswordInput" required minlength="4" maxlength="50" placeholder="Mật khẩu...">
+                <label class="flex-row" style="font-size:12px;color:#cbd5e1;">
+                    <input type="checkbox" id="rememberLoginCheckbox" checked style="width:auto;">
+                    <span>Ghi nhớ đăng nhập</span>
+                </label>
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary">Đăng Nhập Ngay</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="uploadFileModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Upload File / Thêm Link</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('uploadFileModal')">✕</button>
+            </div>
+            <form onsubmit="handleAdminUploadFile(event)" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="upFileName" required placeholder="Tên File / Tiêu đề...">
+                <div class="grid-2" style="gap:8px;">
+                    <select id="upFileCategory">
+                        <option value="Tài liệu">Tài liệu</option>
+                        <option value="Phần mềm">Phần mềm</option>
+                        <option value="Media">Media</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                    <input type="number" id="upFileCost" value="10" min="0" required placeholder="Số điểm...">
+                </div>
+                <input type="url" id="upFileUrl" placeholder="URL tải file (https://...)">
+                <input type="file" id="upLocalFileInput">
+                <textarea id="upFileDesc" rows="2" placeholder="Mô tả ngắn..."></textarea>
+                <button type="submit" class="btn btn-primary">Đăng Lên Kho Công Khai</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="getLinkModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;color:#34d399;">Link Đã Mở Khóa</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('getLinkModal')">✕</button>
+            </div>
+            <div id="unlockedFileTitle" style="font-size:13px;font-weight:800;"></div>
+            <div class="flex-row" style="flex-wrap:nowrap;">
+                <input type="text" id="unlockedLinkInput" readonly style="flex:1;color:#67e8f9;font-family:monospace;">
+                <button type="button" class="btn btn-dark btn-sm" onclick="copyUnlockedLink()">Copy</button>
+            </div>
+            <a id="unlockedDirectAnchor" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">Mở Link Ngay</a>
+        </div>
+    </div>
+
+    <div id="addRewardModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Thêm Link Thưởng (+50đ)</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('addRewardModal')">✕</button>
+            </div>
+            <form onsubmit="handleAdminAddReward(event)" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="rewardTitleInput" required placeholder="Tên nhiệm vụ...">
+                <input type="url" id="rewardUrlInput" required placeholder="https://...">
+                <button type="submit" class="btn btn-warning">Lưu Link Thưởng</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="postScriptModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Đăng Share Script</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('postScriptModal')">✕</button>
+            </div>
+            <form onsubmit="handlePostScriptSubmit(event)" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="scriptNameInput" required placeholder="Tên Script...">
+                <input type="number" id="scriptCostInput" value="10" min="0" required placeholder="Số điểm mở khóa...">
+                <textarea id="scriptCodeInput" rows="4" required placeholder="Dán code script hoặc link..."></textarea>
+                <button type="submit" class="btn btn-primary">Đăng Script</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addRobloxModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Up Client Roblox Mới</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('addRobloxModal')">✕</button>
+            </div>
+            <form onsubmit="handleAdminAddRoblox(event)" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="robloxNameInput" required placeholder="Tên Client Roblox...">
+                <select id="robloxPlatformInput">
+                    <option value="Android APK">Android APK</option>
+                    <option value="iOS IPA">iOS IPA</option>
+                    <option value="Windows PC">Windows PC</option>
+                </select>
+                <input type="url" id="robloxUrlInput" required placeholder="Link tải Client...">
+                <button type="submit" class="btn btn-success">Lưu Client</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="deviceInfoModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Thông Tin Thiết Bị & Chip</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('deviceInfoModal')">✕</button>
+            </div>
+            <div id="deviceDetailsBody" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
+        </div>
+    </div>
+
+    <div id="musicSourceModal" class="hidden modal-backdrop">
+        <div class="modal-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+                <strong style="font-size:16px;">Nhạc: Ngày Hôm Qua Cô Đơn</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModalById('musicSourceModal')">✕</button>
+            </div>
+            <input type="url" id="customMusicUrlInput" placeholder="Dán link MP3 trực tiếp (https://...)">
+            <input type="file" accept="audio/*" onchange="handleLocalAudioFile(this)">
+            <div class="flex-row">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="applyCustomMusicUrl()">Áp Dụng Link</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="resetToSynthMusic()">Mặc định</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-wrap"></div>
+    <audio id="bgAudioElement" loop crossorigin="anonymous"></audio>
+
+    <script>
+        // ==========================================
+        // 1. BỘ LƯU TRỮ AN TOÀN & KHÓA DỮ LIỆU
+        // ==========================================
+        const memoryFallbackStore = {};
+        const SafeStorage = {
+            get(key) {
+                try {
+                    const v = window.localStorage.getItem(key);
+                    if (v !== null) return v;
+                } catch (e) {}
+                return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key) ? memoryFallbackStore[key] : null;
+            },
+            set(key, val) {
+                memoryFallbackStore[key] = String(val);
+                try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+            },
+            remove(key) {
+                delete memoryFallbackStore[key];
+                try { window.localStorage.removeItem(key); } catch (e) {}
+            }
+        };
+
+        const KEYS = {
+            USERS: 'vipismod_users_v1',
+            SESSION: 'vipismod_session_v1',
+            FILES: 'vipismod_files_v1',
+            REWARDS: 'vipismod_rewards_v1',
+            SCRIPTS: 'vipismod_scripts_v1',
+            ROBLOX: 'vipismod_roblox_v1',
+            CHAT: 'vipismod_chat_v1',
+            LOVE: 'vipismod_love_v1',
+            THEME: 'vipismod_theme_v1',
+            CLOUD_PHONE: 'vipismod_cloud_phone_v1'
+        };
+
+        let currentUser = null;
+        let currentMainTab = 'files';
+        let currentOtherSubTab = 'games';
+        let currentFileCategory = 'all';
+        let authMode = 'login';
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPoints(num) {
+            return Number(num || 0).toLocaleString('vi-VN');
+        }
+
+        function getFormattedNow() {
+            const d = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toastContainer');
+            if (!box) return;
+            const item = document.createElement('div');
+            item.className = 'toast-item';
+            item.style.background = type === 'success' ? '#059669' : type === 'error' ? '#e11d48' : '#4f46e5';
+            item.textContent = msg;
+            box.appendChild(item);
+            setTimeout(() => item.remove(), 3000);
+        }
+
+        // ==========================================
+        // 2. CHUYỂN ĐỔI 3 GIAO DIỆN (THƯỜNG / HIỆN ĐẠI / RAINBOW)
+        // ==========================================
+        function setAppTheme(themeKey) {
+            const valid = ['normal', 'modern', 'rainbow'].includes(themeKey) ? themeKey : 'normal';
+            document.documentElement.setAttribute('data-theme', valid);
+            SafeStorage.set(KEYS.THEME, valid);
+
+            const map = { normal: 'themeBtnNormal', modern: 'themeBtnModern', rainbow: 'themeBtnRainbow' };
+            Object.keys(map).forEach(k => {
+                const btn = document.getElementById(map[k]);
+                if (btn) btn.classList.toggle('active', k === valid);
+            });
+        }
+
+        // ==========================================
+        // 3. DANH HIỆU & TÀI KHOẢN (ADMIN / THÀNH VIÊN)
+        // ==========================================
+        function getTitleMeta(key) {
+            switch (key) {
+                case 'vip': return { label: 'VIP', fullLabel: 'Danh hiệu VIP', cls: 'rank-vip' };
+                case 'pro': return { label: 'PRO', fullLabel: 'Danh hiệu Pro', cls: 'rank-pro' };
+                case 'promax': return { label: 'PRO MAX', fullLabel: 'Danh hiệu Pro Max', cls: 'rank-promax' };
+                default: return { label: 'Bình thường', fullLabel: 'Danh hiệu Bình thường', cls: 'rank-normal' };
+            }
+        }
+
+        function renderTitleBadgeHtml(key) {
+            const m = getTitleMeta(key);
+            return `<span class="rank-badge ${m.cls}">${escapeHtml(m.label)}</span>`;
+        }
+
+        function getUsers() {
+            try {
+                const raw = SafeStorage.get(KEYS.USERS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveUsers(list) {
+            SafeStorage.set(KEYS.USERS, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getFiles() {
+            try {
+                const raw = SafeStorage.get(KEYS.FILES);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveFiles(list) {
+            SafeStorage.set(KEYS.FILES, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getRewards() {
+            try {
+                const raw = SafeStorage.get(KEYS.REWARDS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveRewards(list) {
+            SafeStorage.set(KEYS.REWARDS, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getScripts() {
+            try {
+                const raw = SafeStorage.get(KEYS.SCRIPTS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveScripts(list) {
+            SafeStorage.set(KEYS.SCRIPTS, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getRobloxClients() {
+            try {
+                const raw = SafeStorage.get(KEYS.ROBLOX);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveRobloxClients(list) {
+            SafeStorage.set(KEYS.ROBLOX, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getCommunityMessages() {
+            try {
+                const raw = SafeStorage.get(KEYS.CHAT);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveCommunityMessages(list) {
+            SafeStorage.set(KEYS.CHAT, JSON.stringify(list));
+            broadcastSyncUpdate();
+        }
+
+        function getLoveHistory() {
+            try {
+                const raw = SafeStorage.get(KEYS.LOVE);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveLoveHistory(list) {
+            SafeStorage.set(KEYS.LOVE, JSON.stringify(list));
+        }
+
+        function ensureDefaultSeedData() {
+            let users = getUsers();
+            if (!users.some(u => u.username === 'admin')) {
+                users.unshift({
+                    username: 'admin',
+                    password: 'KABAN-123-KEY',
+                    role: 'admin',
+                    points: 1000000000,
+                    titleKey: 'promax',
+                    createdAt: 'Hệ thống gốc',
+                    unlockedFileIds: [],
+                    claimedRewardIds: [],
+                    unlockedScriptIds: [],
+                    pointHistory: [{ note: 'Quỹ Admin mặc định', delta: 1000000000, time: getFormattedNow() }]
+                });
+                saveUsers(users);
+            }
+
+            if (getFiles().length === 0) {
+                saveFiles([
+                    {
+                        id: 'file_seed_1',
+                        name: 'Bộ Công Cụ Tối Ưu VIPISMOD-CLUOD v3.0',
+                        category: 'Phần mềm',
+                        cost: 10,
+                        url: 'https://github.com',
+                        desc: 'Gói tiện ích tối ưu hiệu năng đa thiết bị do Admin VIPISMOD chia sẻ.',
+                        uploadedBy: 'admin',
+                        createdAt: getFormattedNow()
+                    },
+                    {
+                        id: 'file_seed_2',
+                        name: 'Tài Liệu Hướng Dẫn Kiếm Điểm & Nhận Danh Hiệu',
+                        category: 'Tài liệu',
+                        cost: 10,
+                        url: 'https://t.me/vipismod',
+                        desc: 'Hướng dẫn chi tiết sử dụng kho lưu trữ, Cluod Phone và mini game.',
+                        uploadedBy: 'admin',
+                        createdAt: getFormattedNow()
+                    }
+                ]);
+            }
+
+            if (getRewards().length === 0) {
+                saveRewards([
+                    {
+                        id: 'rew_seed_1',
+                        title: 'Tham gia kênh Telegram VIPISMOD (+50 điểm)',
+                        url: 'https://t.me/vipismod',
+                        rewardPoints: 50,
+                        createdAt: getFormattedNow()
+                    }
+                ]);
+            }
+
+            if (getScripts().length === 0) {
+                saveScripts([
+                    {
+                        id: 'scr_seed_1',
+                        name: 'Script Auto Farm VIPISMOD Universal',
+                        author: 'admin',
+                        cost: 10,
+                        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/vipismod/universal/main.lua"))()',
+                        createdAt: getFormattedNow()
+                    }
+                ]);
+            }
+
+            if (getRobloxClients().length === 0) {
+                saveRobloxClients([
+                    {
+                        id: 'rbx_seed_1',
+                        name: 'Delta VNG VIPISMOD Edition',
+                        platform: 'Android APK',
+                        url: 'https://deltaexploits.gg',
+                        updatedAt: getFormattedNow()
+                    },
+                    {
+                        id: 'rbx_seed_2',
+                        name: 'Codex iOS Direct Install',
+                        platform: 'iOS IPA',
+                        url: 'https://codex.lol',
+                        updatedAt: getFormattedNow()
+                    }
+                ]);
+            }
+        }
+
+        // ==========================================
+        // 4. ĐỒNG BỘ ĐA THIẾT BỊ (URL HASH + BROADCAST)
+        // ==========================================
+        let syncChannel = null;
+        try {
+            if ('BroadcastChannel' in window) {
+                syncChannel = new BroadcastChannel('vipismod_cluod_sync');
+                syncChannel.onmessage = () => {
+                    syncCurrentUserFromStore();
+                    refreshAllViews();
+                };
+            }
+        } catch (e) {}
+
+        function broadcastSyncUpdate() {
+            try { if (syncChannel) syncChannel.postMessage({ ts: Date.now() }); } catch (e) {}
+        }
+
+        function copyGlobalSyncLink() {
+            try {
+                const payload = {
+                    files: getFiles(),
+                    rewards: getRewards(),
+                    scripts: getScripts(),
+                    roblox: getRobloxClients()
+                };
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+                const baseUrl = window.location.href.split('#')[0];
+                copyTextValue(`${baseUrl}#sync=${encoded}`, 'Đã sao chép Link Đồng Bộ! Gửi link này sang thiết bị khác sẽ tự động cập nhật toàn bộ dữ liệu.');
+            } catch (e) {
+                showToast('Không thể tạo link đồng bộ lúc này!', 'error');
+            }
+        }
+
+        function importFromUrlHashIfPresent() {
+            try {
+                const h = window.location.hash || '';
+                if (!h.startsWith('#sync=')) return;
+                const jsonStr = decodeURIComponent(escape(atob(h.slice(6))));
+                const data = JSON.parse(jsonStr);
+                if (Array.isArray(data.files) && data.files.length) saveFiles(data.files);
+                if (Array.isArray(data.rewards) && data.rewards.length) saveRewards(data.rewards);
+                if (Array.isArray(data.scripts) && data.scripts.length) saveScripts(data.scripts);
+                if (Array.isArray(data.roblox) && data.roblox.length) saveRobloxClients(data.roblox);
+                showToast('Đã tự động đồng bộ dữ liệu từ Admin!', 'success');
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 5. ĐĂNG NHẬP / TẠO TÀI KHOẢN / ĐIỀU HƯỚNG TAB
+        // ==========================================
+        function openAuthModal(mode = 'login') {
+            switchAuthTab(mode);
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const isLogin = mode === 'login';
+            document.getElementById('authModalTitle').textContent = isLogin ? 'Đăng Nhập VIPISMOD-CLUOD' : 'Tạo Tài Khoản Mới (+50 Điểm)';
+            document.getElementById('authSubmitBtn').textContent = isLogin ? 'Đăng Nhập Ngay' : 'Tạo Tài Khoản & Nhận +50 Điểm';
+            document.getElementById('authTabLoginBtn').className = isLogin ? 'btn btn-primary btn-sm' : 'btn btn-dark btn-sm';
+            document.getElementById('authTabRegisterBtn').className = !isLogin ? 'btn btn-success btn-sm' : 'btn btn-dark btn-sm';
+        }
+
+        function recordUserPointHistory(userObj, note, delta) {
+            if (!userObj.pointHistory) userObj.pointHistory = [];
+            userObj.pointHistory.unshift({ note, delta, time: getFormattedNow() });
+            if (userObj.pointHistory.length > 40) userObj.pointHistory.length = 40;
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            const username = document.getElementById('authUsernameInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value.trim();
+            const remember = document.getElementById('rememberLoginCheckbox').checked;
+
+            const users = getUsers();
+            if (authMode === 'login') {
+                const found = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+                if (!found) {
+                    showToast('Sai tên đăng nhập hoặc mật khẩu!', 'error');
+                    return;
+                }
+                currentUser = found;
+                if (remember) SafeStorage.set(KEYS.SESSION, found.username);
+                closeAuthModal();
+                event.target.reset();
+                refreshAllViews();
+                showToast(`Chào mừng ${found.username} quay trở lại!`, 'success');
+            } else {
+                if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                    showToast('Tên đăng nhập này đã tồn tại!', 'error');
+                    return;
+                }
+                const newUser = {
+                    username,
+                    password,
+                    role: 'member',
+                    points: 50,
+                    titleKey: 'normal',
+                    createdAt: getFormattedNow(),
+                    unlockedFileIds: [],
+                    claimedRewardIds: [],
+                    unlockedScriptIds: [],
+                    pointHistory: [{ note: 'Quà tặng tạo tài khoản mới', delta: 50, time: getFormattedNow() }]
+                };
+                users.push(newUser);
+                saveUsers(users);
+                currentUser = newUser;
+                if (remember) SafeStorage.set(KEYS.SESSION, newUser.username);
+                closeAuthModal();
+                event.target.reset();
+                refreshAllViews();
+                showToast('Tạo tài khoản thành công! Bạn nhận được +50 điểm khởi đầu!', 'success');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            SafeStorage.remove(KEYS.SESSION);
+            if (currentMainTab === 'admin') switchMainTab('files');
+            refreshAllViews();
+            showToast('Đã đăng xuất tài khoản!', 'info');
+        }
+
+        function restoreSessionOnBoot() {
+            const savedUsername = SafeStorage.get(KEYS.SESSION);
+            if (!savedUsername) return;
+            const found = getUsers().find(u => u.username === savedUsername);
+            if (found) currentUser = found;
+        }
+
+        function syncCurrentUserFromStore() {
+            if (!currentUser) return;
+            const fresh = getUsers().find(u => u.username === currentUser.username);
+            if (fresh) currentUser = fresh;
+        }
+
+        function persistCurrentUserUpdate() {
+            if (!currentUser) return;
+            const users = getUsers();
+            const idx = users.findIndex(u => u.username === currentUser.username);
+            if (idx !== -1) {
+                users[idx] = currentUser;
+                saveUsers(users);
+            }
+            updateHeaderAndAccountUI();
+        }
+
+        function switchMainTab(tabKey) {
+            currentMainTab = tabKey;
+            const sections = {
+                files: 'filesSection',
+                rewards: 'rewardsSection',
+                cloudphone: 'cloudPhoneSection',
+                ranking: 'rankingSection',
+                other: 'otherSection',
+                support: 'supportSection',
+                account: 'accountSection',
+                admin: 'adminPanelSection'
+            };
+            const docks = {
+                files: 'dockBtnFiles',
+                rewards: 'dockBtnRewards',
+                cloudphone: 'dockBtnCloudPhone',
+                ranking: 'dockBtnRanking',
+                other: 'dockBtnOther',
+                support: 'dockBtnSupport',
+                account: 'dockBtnAccount',
+                admin: 'dockBtnAdmin'
+            };
+
+            Object.keys(sections).forEach(k => {
+                const sec = document.getElementById(sections[k]);
+                if (sec) sec.classList.toggle('hidden', k !== tabKey);
+                const btn = document.getElementById(docks[k]);
+                if (btn) btn.classList.toggle('active', k === tabKey);
+            });
+
+            if (tabKey === 'files') renderFiles();
+            if (tabKey === 'rewards') renderRewards();
+            if (tabKey === 'cloudphone') renderCloudPhoneUI();
+            if (tabKey === 'ranking') renderRankingTab();
+            if (tabKey === 'other') switchOtherSubTab(currentOtherSubTab);
+            else stopGameBgmLoop();
+            if (tabKey === 'account') updateHeaderAndAccountUI();
+            if (tabKey === 'admin') renderAdminPanel();
+        }
+
+        function updateHeaderAndAccountUI() {
+            const isLogged = !!currentUser;
+            const isAdmin = isLogged && currentUser.role === 'admin';
+
+            document.getElementById('guestHeaderActions').classList.toggle('hidden', isLogged);
+            document.getElementById('loggedInHeaderActions').classList.toggle('hidden', !isLogged);
+            document.getElementById('btnAdminUploadFile').classList.toggle('hidden', !isAdmin);
+            document.getElementById('btnAdminAddReward').classList.toggle('hidden', !isAdmin);
+            document.getElementById('btnAdminAddRoblox').classList.toggle('hidden', !isAdmin);
+            document.getElementById('dockBtnAdmin').classList.toggle('hidden', !isAdmin);
+            document.getElementById('bottomDockGrid').classList.toggle('has-admin', isAdmin);
+
+            document.getElementById('accountGuestCard').classList.toggle('hidden', isLogged);
+            document.getElementById('accountProfileCard').classList.toggle('hidden', !isLogged);
+
+            if (isLogged) {
+                document.getElementById('headerUsername').textContent = currentUser.username;
+                document.getElementById('headerTitleBadge').innerHTML = renderTitleBadgeHtml(currentUser.titleKey);
+                document.getElementById('headerPoints').textContent = formatPoints(currentUser.points);
+
+                document.getElementById('accAvatarLetter').textContent = currentUser.username.charAt(0).toUpperCase();
+                document.getElementById('accProfileUsername').textContent = currentUser.username;
+                document.getElementById('accProfileTitleBadge').innerHTML = renderTitleBadgeHtml(currentUser.titleKey);
+                document.getElementById('accProfileRole').textContent = isAdmin ? 'Quản trị viên (Admin)' : 'Thành viên VIPISMOD';
+                document.getElementById('accProfileCreated').textContent = currentUser.createdAt || '';
+                document.getElementById('accProfilePoints').textContent = formatPoints(currentUser.points);
+                document.getElementById('accProfileTitleDetail').innerHTML = renderTitleBadgeHtml(currentUser.titleKey);
+                document.getElementById('accProfileUnlocked').textContent = (currentUser.unlockedFileIds || []).length;
+                document.getElementById('accProfileClaimed').textContent = (currentUser.claimedRewardIds || []).length;
+
+                const hw = detectDeviceHardware();
+                document.getElementById('accProfileDeviceSummary').textContent = `Thiết bị: ${hw.deviceModel} • Chip: ${hw.chipName}`;
+
+                const histEl = document.getElementById('accPointHistoryList');
+                const hist = currentUser.pointHistory || [];
+                histEl.innerHTML = hist.length === 0
+                    ? `<div style="font-size:12px;color:#64748b;text-align:center;padding:12px;">Chưa có giao dịch điểm nào.</div>`
+                    : hist.map(h => `
+                        <div class="flex-between" style="padding:8px 10px;border-radius:10px;background:#020617;font-size:12px;">
+                            <div>
+                                <strong>${escapeHtml(h.note)}</strong>
+                                <div style="font-size:10px;color:#64748b;">${escapeHtml(h.time)}</div>
+                            </div>
+                            <strong style="color:${h.delta >= 0 ? '#34d399' : '#fb7185'};">${h.delta >= 0 ? '+' : ''}${formatPoints(h.delta)}đ</strong>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function refreshAllViews() {
+            updateHeaderAndAccountUI();
+            renderFiles();
+            renderRewards();
+            renderRankingTab();
+            renderCloudPhoneUI();
+            if (currentUser && currentUser.role === 'admin') renderAdminPanel();
+        }
+
+        // ==========================================
+        // 6. MỤC CLUOD PHONE (HIỂN THỊ TRỰC TIẾP & DÁN LINK CHIA SẺ)
+        // ==========================================
+        const cloudPhoneState = {
+            accName: 'VIPISMOD-Guest',
+            provider: 'vmos',
+            displayMode: 'interactive',
+            shareUrl: '',
+            savedLinks: [
+                { label: 'VSPhone Cloud Web', url: 'https://cloud.vsphone.com' },
+                { label: 'VMOS Cloud Web', url: 'https://www.vmoscloud.com' }
+            ],
+            runningApp: 'Màn hình chính',
+            volume: 50,
+            lastText: 'Sẵn sàng điều khiển trực tiếp ngay trên web...',
+            logs: [{ text: 'Khởi động Cluod Phone trực tuyến (1. VMOS)', time: getFormattedNow() }]
+        };
+
+        function restoreCloudPhoneSession() {
+            try {
+                const raw = SafeStorage.get(KEYS.CLOUD_PHONE);
+                if (!raw) return;
+                const p = JSON.parse(raw);
+                if (p) {
+                    cloudPhoneState.accName = p.accName || 'VIPISMOD-Guest';
+                    cloudPhoneState.provider = p.provider === 'vsphone' ? 'vsphone' : 'vmos';
+                    cloudPhoneState.displayMode = (p.displayMode === 'embed' && p.shareUrl) ? 'embed' : 'interactive';
+                    cloudPhoneState.shareUrl = p.shareUrl || '';
+                    if (Array.isArray(p.savedLinks) && p.savedLinks.length) cloudPhoneState.savedLinks = p.savedLinks;
+                    cloudPhoneState.runningApp = p.runningApp || 'Màn hình chính';
+                    cloudPhoneState.volume = typeof p.volume === 'number' ? p.volume : 50;
+                    cloudPhoneState.lastText = p.lastText || 'Sẵn sàng điều khiển trực tiếp ngay trên web...';
+                    if (Array.isArray(p.logs) && p.logs.length) cloudPhoneState.logs = p.logs;
+                }
+            } catch (e) {}
+        }
+
+        function persistCloudPhoneSession() {
+            SafeStorage.set(KEYS.CLOUD_PHONE, JSON.stringify(cloudPhoneState));
+        }
+
+        function appendCloudPhoneLog(text) {
+            cloudPhoneState.logs.unshift({ text, time: getFormattedNow() });
+            if (cloudPhoneState.logs.length > 30) cloudPhoneState.logs.length = 30;
+            persistCloudPhoneSession();
+            renderCloudPhoneLogs();
+        }
+
+        function clearCloudPhoneLogs() {
+            cloudPhoneState.logs = [];
+            persistCloudPhoneSession();
+            renderCloudPhoneLogs();
+        }
+
+        function toggleCloudPhoneAccBar() {
+            document.getElementById('cloudPhoneAccBarForm').classList.toggle('hidden');
+        }
+
+        function handleCloudPhoneLogin(event) {
+            event.preventDefault();
+            const acc = document.getElementById('cpAccountNameInput').value.trim();
+            const pass = document.getElementById('cpAccountPassInput').value.trim();
+            if (!acc || !pass) return;
+            cloudPhoneState.accName = acc;
+            cloudPhoneState.lastText = `Đã liên kết tài khoản Cluod Phone: ${acc}`;
+            document.getElementById('cpAccountPassInput').value = '';
+            document.getElementById('cloudPhoneAccBarForm').classList.add('hidden');
+            appendCloudPhoneLog(`Đăng nhập Acc Cluod Phone "${acc}"`);
+            renderCloudPhoneUI();
+            showToast(`Đã kết nối Acc Cluod Phone (${acc})!`, 'success');
+        }
+
+        function switchCloudPhoneDisplayMode(mode) {
+            cloudPhoneState.displayMode = mode === 'embed' ? 'embed' : 'interactive';
+            if (cloudPhoneState.displayMode === 'embed' && !cloudPhoneState.shareUrl) {
+                const inp = (document.getElementById('cpShareLinkInput').value || '').trim();
+                cloudPhoneState.shareUrl = inp || (cloudPhoneState.provider === 'vsphone' ? 'https://cloud.vsphone.com' : 'https://www.vmoscloud.com');
+            }
+            persistCloudPhoneSession();
+            renderCloudPhoneUI();
+        }
+
+        async function pasteAndOpenCloudPhoneLink() {
+            let txt = '';
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    txt = (await navigator.clipboard.readText()).trim();
+                }
+            } catch (e) {}
+            const inp = document.getElementById('cpShareLinkInput');
+            if (txt && /^https?:\/\//i.test(txt)) {
+                inp.value = txt;
+                applyCloudPhoneShareUrl(txt);
+                return;
+            }
+            if (inp.value.trim()) {
+                applyCloudPhoneShareUrl(inp.value.trim());
+            } else {
+                inp.focus();
+                showToast('Hãy dán link chia sẻ Cluod Phone vào ô bên cạnh rồi bấm "Mở Ngay"!', 'info');
+            }
+        }
+
+        function openCloudPhoneLinkFromInput() {
+            const val = (document.getElementById('cpShareLinkInput').value || '').trim();
+            if (!val) {
+                showToast('Vui lòng nhập hoặc dán link chia sẻ Cluod Phone!', 'error');
+                return;
+            }
+            applyCloudPhoneShareUrl(val);
+        }
+
+        function applyCloudPhoneShareUrl(rawUrl) {
+            let url = rawUrl.trim();
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+            cloudPhoneState.shareUrl = url;
+            cloudPhoneState.displayMode = 'embed';
+            if (!cloudPhoneState.savedLinks.some(x => x.url === url)) {
+                cloudPhoneState.savedLinks.unshift({ label: url.replace(/^https?:\/\//i, '').slice(0, 24), url });
+                if (cloudPhoneState.savedLinks.length > 5) cloudPhoneState.savedLinks.length = 5;
+            }
+            document.getElementById('cpShareLinkInput').value = url;
+            appendCloudPhoneLog('Mở link chia sẻ Cluod Phone trực tiếp trên web');
+            renderCloudPhoneUI();
+            showToast('Đang hiển thị link chia sẻ Cluod Phone ngay trên web!', 'success');
+        }
+
+        function reloadCloudPhoneIframe() {
+            const iframe = document.getElementById('cpShareIframe');
+            if (iframe && cloudPhoneState.shareUrl) iframe.src = cloudPhoneState.shareUrl;
+        }
+
+        function selectCloudPhoneProvider(key) {
+            cloudPhoneState.provider = key === 'vsphone' ? 'vsphone' : 'vmos';
+            playGameSfx('tap');
+            const label = cloudPhoneState.provider === 'vmos' ? '1. VMOS' : '2. VS Phone';
+            appendCloudPhoneLog(`Chuyển sang nền tảng ${label}`);
+            renderCloudPhoneUI();
+            showToast(`Đã chọn ${label}!`, 'info');
+        }
+
+        function handleVirtualScreenTap() {
+            playGameSfx('tap');
+        }
+
+        function launchVirtualCloudApp(appName) {
+            cloudPhoneState.runningApp = appName;
+            cloudPhoneState.lastText = `Đang chạy: ${appName} trên ${cloudPhoneState.provider === 'vmos' ? 'VMOS' : 'VS Phone'}`;
+            playGameSfx('score');
+            appendCloudPhoneLog(`Mở ứng dụng "${appName}"`);
+            renderCloudPhoneUI();
+        }
+
+        function triggerAndroidNavKey(keyName) {
+            if (keyName.includes('Home')) cloudPhoneState.runningApp = 'Màn hình chính';
+            playGameSfx('tap');
+            appendCloudPhoneLog(`Bấm phím: ${keyName}`);
+            renderCloudPhoneUI();
+        }
+
+        function toggleCloudPhoneTextInput() {
+            const inp = document.getElementById('cpRemoteTextField');
+            if (inp) inp.focus();
+        }
+
+        function sendTextToCloudPhone() {
+            const inp = document.getElementById('cpRemoteTextField');
+            const txt = (inp ? inp.value : '').trim();
+            if (!txt) {
+                showToast('Hãy nhập nội dung văn bản cần gửi!', 'error');
+                return;
+            }
+            cloudPhoneState.lastText = txt;
+            inp.value = '';
+            copyTextValue(txt, 'Đã gửi văn bản lên Cluod Phone & sao chép sẵn!');
+            playGameSfx('score');
+            appendCloudPhoneLog(`Nhập văn bản: "${txt}"`);
+            renderCloudPhoneUI();
+        }
+
+        function adjustCloudPhoneVolume(delta) {
+            cloudPhoneState.volume = Math.max(0, Math.min(100, cloudPhoneState.volume + delta));
+            playGameSfx('tap');
+            appendCloudPhoneLog(`${delta > 0 ? 'Tăng' : 'Giảm'} âm lượng: ${cloudPhoneState.volume}%`);
+            renderCloudPhoneUI();
+        }
+
+        function exitCloudPhoneSession() {
+            cloudPhoneState.displayMode = 'interactive';
+            cloudPhoneState.shareUrl = '';
+            cloudPhoneState.runningApp = 'Màn hình chính';
+            cloudPhoneState.volume = 50;
+            cloudPhoneState.lastText = 'Đã thoát máy & đặt lại máy ảo sẵn sàng.';
+            document.getElementById('cpShareLinkInput').value = '';
+            document.getElementById('cpShareIframe').src = 'about:blank';
+            playGameSfx('fail');
+            appendCloudPhoneLog('Thoát máy & đặt lại Cluod Phone');
+            renderCloudPhoneUI();
+            showToast('Đã thoát máy Cluod Phone!', 'info');
+        }
+
+        function renderCloudPhoneLogs() {
+            const el = document.getElementById('cpActionLogList');
+            if (!el) return;
+            el.innerHTML = cloudPhoneState.logs.length === 0
+                ? `<div style="font-size:11px;color:#64748b;text-align:center;padding:10px;">Chưa có lệnh điều khiển nào.</div>`
+                : cloudPhoneState.logs.map(l => `
+                    <div class="flex-between" style="padding:7px 9px;border-radius:10px;background:#020617;font-size:11px;">
+                        <span style="color:#e2e8f0;font-weight:700;">${escapeHtml(l.text)}</span>
+                        <span style="color:#64748b;font-size:10px;">${escapeHtml(l.time)}</span>
+                    </div>
+                `).join('');
+        }
+
+        function renderCloudPhoneUI() {
+            const isVmos = cloudPhoneState.provider === 'vmos';
+            const isEmbed = cloudPhoneState.displayMode === 'embed';
+
+            document.getElementById('cloudPhoneGlobalBadge').textContent = isVmos ? 'Trực tuyến: 1. VMOS' : 'Trực tuyến: 2. VS Phone';
+            document.getElementById('btnCpModeInteractive').className = !isEmbed ? 'btn btn-cyan btn-sm' : 'btn btn-dark btn-sm';
+            document.getElementById('btnCpModeEmbed').className = isEmbed ? 'btn btn-cyan btn-sm' : 'btn btn-dark btn-sm';
+
+            document.getElementById('cpSavedLinksBar').innerHTML = `<span style="color:#94a3b8;font-weight:700;">Link nhanh:</span>` +
+                cloudPhoneState.savedLinks.map(x => `<button type="button" class="btn btn-dark btn-sm" style="padding:3px 7px;font-size:10px;" onclick="applyCloudPhoneShareUrl('${escapeHtml(x.url)}')">${escapeHtml(x.label)}</button>`).join('');
+
+            document.getElementById('cpLoggedAccountLabel').textContent = cloudPhoneState.accName;
+            document.getElementById('cpActiveEngineTitle').textContent = isVmos ? '1. VMOS Cloud Android 12 (VIP)' : '2. VS Phone Cloud Android 13 (Turbo)';
+            document.getElementById('cpScreenModelTag').textContent = isVmos ? 'VMOS PRO • 8GB RAM • 60FPS' : 'VS PHONE • 12GB RAM • 120FPS';
+
+            const vScreen = document.getElementById('cpVirtualScreenBg');
+            const eScreen = document.getElementById('cpEmbedScreenBox');
+            vScreen.classList.toggle('hidden', isEmbed);
+            eScreen.classList.toggle('hidden', !isEmbed);
+
+            if (isEmbed) {
+                const targetUrl = cloudPhoneState.shareUrl || (isVmos ? 'https://www.vmoscloud.com' : 'https://cloud.vsphone.com');
+                document.getElementById('cpEmbedUrlLabel').textContent = targetUrl;
+                document.getElementById('cpEmbedExternalAnchor').href = targetUrl;
+                const iframe = document.getElementById('cpShareIframe');
+                if (iframe.src !== targetUrl) iframe.src = targetUrl;
+            }
+
+            document.getElementById('cpRunningAppTag').textContent = cloudPhoneState.runningApp;
+            document.getElementById('cpVolumeBadgeText').textContent = `${cloudPhoneState.volume}%`;
+            document.getElementById('cpVolumePercentLabel').textContent = `${cloudPhoneState.volume}%`;
+            document.getElementById('cpVolumeBarFill').style.width = `${cloudPhoneState.volume}%`;
+            document.getElementById('cpScreenTextOutput').textContent = cloudPhoneState.lastText;
+
+            document.getElementById('btnSelectCpVmos').className = isVmos ? 'btn btn-cyan' : 'btn btn-dark';
+            document.getElementById('btnSelectCpVsPhone').className = !isVmos ? 'btn btn-success' : 'btn btn-dark';
+            renderCloudPhoneLogs();
+        }
+
+        // ==========================================
+        // 7. KHO FILE, THƯỞNG, XẾP HẠNG, ADMIN & THIẾT BỊ
+        // ==========================================
+        function setFileCategoryFilter(cat) {
+            currentFileCategory = cat;
+            const btns = { all: 'catFilterAll', 'Tài liệu': 'catFilterDoc', 'Phần mềm': 'catFilterApp', Media: 'catFilterMedia', 'Khác': 'catFilterOther' };
+            Object.keys(btns).forEach(k => {
+                const el = document.getElementById(btns[k]);
+                if (el) el.className = k === cat ? 'btn btn-primary btn-sm' : 'btn btn-dark btn-sm';
+            });
+            renderFiles();
+        }
+
+        function renderFiles() {
+            const container = document.getElementById('filesGridContainer');
+            if (!container) return;
+            const query = (document.getElementById('fileSearchInput')?.value || '').toLowerCase().trim();
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            const unlockedIds = (currentUser && currentUser.unlockedFileIds) || [];
+
+            const filtered = getFiles().filter(f => {
+                const okCat = currentFileCategory === 'all' || f.category === currentFileCategory;
+                const okTxt = !query || (f.name || '').toLowerCase().includes(query) || (f.desc || '').toLowerCase().includes(query);
+                return okCat && okTxt;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;font-size:12px;color:#94a3b8;">Không tìm thấy file nào phù hợp.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(file => {
+                const isUnlocked = isAdmin || unlockedIds.includes(file.id) || Number(file.cost) === 0;
+                const adminRow = isAdmin ? `
+                    <div class="flex-between" style="margin-top:8px;padding-top:8px;border-top:1px solid #1e293b;">
+                        <div class="flex-row" style="gap:4px;">
+                            <input type="number" id="costInput_${file.id}" value="${file.cost}" min="0" style="width:62px;padding:4px 6px;font-size:11px;">
+                            <button type="button" class="btn btn-warning btn-sm" onclick="adminUpdateFileCost('${file.id}')">Lưu</button>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteFile('${file.id}')">Xóa</button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <div class="flex-between">
+                                <span class="rank-badge rank-pro">${escapeHtml(file.category)}</span>
+                                <span class="rank-badge ${isUnlocked ? 'rank-normal' : 'rank-vip'}">${isAdmin ? 'Admin' : (isUnlocked ? 'Đã mở' : `${formatPoints(file.cost)}đ`)}</span>
+                            </div>
+                            <strong style="font-size:14px;">${escapeHtml(file.name)}</strong>
+                            <p style="font-size:12px;color:#94a3b8;">${escapeHtml(file.desc || 'Tài nguyên VIPISMOD-CLUOD')}</p>
+                        </div>
+                        <div>
+                            <div class="flex-between" style="font-size:10px;color:#64748b;margin-bottom:6px;">
+                                <span>Bởi: ${escapeHtml(file.uploadedBy || 'admin')}</span>
+                                <span>${escapeHtml(file.createdAt || '')}</span>
+                            </div>
+                            <button type="button" class="btn btn-primary" style="width:100%;" onclick="handleGetFileLink('${file.id}')">
+                                ${isUnlocked ? 'Lấy Link Ngay' : `Lấy Link (-${formatPoints(file.cost)}đ)`}
+                            </button>
+                            ${adminRow}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openUploadFileModal() { document.getElementById('uploadFileModal').classList.remove('hidden'); }
+        function closeModalById(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+
+        function handleAdminUploadFile(event) {
+            event.preventDefault();
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const name = document.getElementById('upFileName').value.trim();
+            const category = document.getElementById('upFileCategory').value;
+            const cost = Math.max(0, parseInt(document.getElementById('upFileCost').value || '10', 10));
+            const urlInput = document.getElementById('upFileUrl').value.trim();
+            const desc = document.getElementById('upFileDesc').value.trim();
+            const fileInput = document.getElementById('upLocalFileInput');
+
+            const done = (finalUrl) => {
+                if (!finalUrl) { showToast('Vui lòng nhập URL hoặc chọn tệp!', 'error'); return; }
+                const list = getFiles();
+                list.unshift({ id: 'file_' + Date.now(), name, category, cost, url: finalUrl, desc, uploadedBy: currentUser.username, createdAt: getFormattedNow() });
+                saveFiles(list);
+                closeModalById('uploadFileModal');
+                event.target.reset();
+                renderFiles();
+                showToast('Đã đăng file lên kho công khai!', 'success');
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const r = new FileReader();
+                r.onload = () => done(r.result);
+                r.readAsDataURL(fileInput.files[0]);
+            } else {
+                done(urlInput);
+            }
+        }
+
+        function adminUpdateFileCost(fileId) {
+            const inp = document.getElementById(`costInput_${fileId}`);
+            if (!inp) return;
+            const list = getFiles();
+            const f = list.find(x => x.id === fileId);
+            if (f) { f.cost = Math.max(0, parseInt(inp.value || '0', 10)); saveFiles(list); renderFiles(); showToast('Đã lưu giá điểm!', 'success'); }
+        }
+
+        function adminDeleteFile(fileId) {
+            saveFiles(getFiles().filter(x => x.id !== fileId));
+            renderFiles();
+            showToast('Đã xóa file!', 'info');
+        }
+
+        function handleGetFileLink(fileId) {
+            if (!currentUser) { openAuthModal('login'); showToast('Đăng nhập để lấy link!', 'info'); return; }
+            const file = getFiles().find(f => f.id === fileId);
+            if (!file) return;
+            const isAdmin = currentUser.role === 'admin';
+            if (!currentUser.unlockedFileIds) currentUser.unlockedFileIds = [];
+            const already = isAdmin || currentUser.unlockedFileIds.includes(file.id) || Number(file.cost) === 0;
+
+            if (!already) {
+                const cost = Number(file.cost) || 10;
+                if (currentUser.points < cost) { showToast(`Cần ${cost} điểm để mở khóa!`, 'error'); switchMainTab('rewards'); return; }
+                currentUser.points -= cost;
+                currentUser.unlockedFileIds.push(file.id);
+                recordUserPointHistory(currentUser, `Lấy link: ${file.name}`, -cost);
+                persistCurrentUserUpdate();
+                renderFiles();
+                renderRankingTab();
+            }
+
+            document.getElementById('unlockedFileTitle').textContent = file.name;
+            document.getElementById('unlockedLinkInput').value = file.url;
+            const a = document.getElementById('unlockedDirectAnchor');
+            a.href = file.url;
+            document.getElementById('getLinkModal').classList.remove('hidden');
+        }
+
+        function copyUnlockedLink() {
+            copyTextValue(document.getElementById('unlockedLinkInput').value, 'Đã sao chép link!');
+        }
+
+        function copyTextValue(text, msg) {
+            try {
+                const t = document.createElement('textarea');
+                t.value = text;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                t.remove();
+                showToast(msg || 'Đã sao chép!', 'success');
+            } catch (e) {}
+        }
+
+        // Phần thưởng
+        const visitedRewardSet = new Set();
+        function openAddRewardModal() { document.getElementById('addRewardModal').classList.remove('hidden'); }
+        function handleAdminAddReward(e) {
+            e.preventDefault();
+            const title = document.getElementById('rewardTitleInput').value.trim();
+            const url = document.getElementById('rewardUrlInput').value.trim();
+            const list = getRewards();
+            list.unshift({ id: 'rew_' + Date.now(), title, url, rewardPoints: 50, createdAt: getFormattedNow() });
+            saveRewards(list);
+            closeModalById('addRewardModal');
+            e.target.reset();
+            renderRewards();
+            showToast('Đã thêm link thưởng!', 'success');
+        }
+        function markRewardVisited(id) { visitedRewardSet.add(id); }
+        function claimRewardPoints(id) {
+            if (!currentUser) { openAuthModal('login'); return; }
+            if (!currentUser.claimedRewardIds) currentUser.claimedRewardIds = [];
+            if (currentUser.claimedRewardIds.includes(id)) { showToast('Bạn đã nhận thưởng này rồi!', 'info'); return; }
+            if (!visitedRewardSet.has(id)) { showToast('Hãy bấm "1. Mở Link" trước khi nhận điểm!', 'error'); return; }
+            const rew = getRewards().find(r => r.id === id);
+            if (!rew) return;
+            currentUser.claimedRewardIds.push(id);
+            if (currentUser.role !== 'admin') {
+                currentUser.points += 50;
+                recordUserPointHistory(currentUser, `Thưởng: ${rew.title}`, 50);
+            }
+            persistCurrentUserUpdate();
+            renderRewards();
+            renderRankingTab();
+            showToast('Đã nhận +50 điểm thưởng!', 'success');
+        }
+        function adminDeleteReward(id) {
+            saveRewards(getRewards().filter(r => r.id !== id));
+            renderRewards();
+        }
+        function renderRewards() {
+            const box = document.getElementById('rewardsGridContainer');
+            if (!box) return;
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            const claimed = (currentUser && currentUser.claimedRewardIds) || [];
+            box.innerHTML = getRewards().map(r => {
+                const done = claimed.includes(r.id);
+                return `
+                    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                        <div class="flex-between">
+                            <span class="rank-badge rank-vip">+50 Điểm</span>
+                            ${isAdmin ? `<button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteReward('${r.id}')">Xóa</button>` : ''}
+                        </div>
+                        <strong style="font-size:14px;">${escapeHtml(r.title)}</strong>
+                        <div class="grid-2" style="gap:6px;">
+                            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="markRewardVisited('${r.id}')" class="btn btn-dark btn-sm">1. Mở Link</a>
+                            <button type="button" class="btn ${done ? 'btn-dark' : 'btn-warning'} btn-sm" ${done ? 'disabled' : ''} onclick="claimRewardPoints('${r.id}')">${done ? 'Đã Nhận +50đ' : '2. Nhận +50đ'}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Xếp hạng
+        function renderRankingTab() {
+            const pod = document.getElementById('rankingPodiumContainer');
+            const list = document.getElementById('rankingFullList');
+            if (!pod || !list) return;
+            const sorted = [...getUsers()].sort((a, b) => (b.points || 0) - (a.points || 0));
+            pod.innerHTML = sorted.slice(0, 3).map((u, i) => `
+                <div style="background:#020617;padding:12px;border-radius:14px;border:1px solid #334155;text-align:center;">
+                    <div style="font-size:11px;font-weight:900;color:#fbbf24;">TOP ${i + 1}</div>
+                    <div style="font-weight:800;margin:4px 0;">${escapeHtml(u.username)} ${renderTitleBadgeHtml(u.titleKey)}</div>
+                    <strong style="color:#38bdf8;">${formatPoints(u.points)} điểm</strong>
+                </div>
+            `).join('');
+            list.innerHTML = sorted.map((u, i) => `
+                <div class="flex-between" style="padding:8px 12px;background:#020617;border-radius:12px;font-size:12px;">
+                    <div class="flex-row">
+                        <strong style="color:#94a3b8;">#${i + 1}</strong>
+                        <strong>${escapeHtml(u.username)}</strong>
+                        ${renderTitleBadgeHtml(u.titleKey)}
+                    </div>
+                    <strong style="color:#fbbf24;">${formatPoints(u.points)}đ</strong>
+                </div>
+            `).join('');
+        }
+
+        // Admin Panel
+        const selectedMemberSet = new Set();
+        function renderAdminPanel() {
+            const tbody = document.getElementById('adminMembersTableBody');
+            if (!tbody) return;
+            const members = getUsers().filter(u => u.username !== 'admin');
+            tbody.innerHTML = members.length === 0
+                ? `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:16px;">Chưa có thành viên nào.</td></tr>`
+                : members.map(m => `
+                    <tr>
+                        <td><input type="checkbox" ${selectedMemberSet.has(m.username) ? 'checked' : ''} onchange="toggleSingleMemberSelect('${escapeHtml(m.username)}', this.checked)" style="width:auto;"></td>
+                        <td><strong>${escapeHtml(m.username)}</strong></td>
+                        <td>${renderTitleBadgeHtml(m.titleKey)}</td>
+                        <td style="color:#fbbf24;font-weight:800;">${formatPoints(m.points)}</td>
+                        <td>
+                            <div class="flex-row" style="gap:4px;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="adminQuickPointSingle('${escapeHtml(m.username)}', 50)">+50</button>
+                                <button type="button" class="btn btn-warning btn-sm" onclick="adminQuickPointSingle('${escapeHtml(m.username)}', -50)">-50</button>
+                                <select onchange="adminQuickTitleSingle('${escapeHtml(m.username)}', this.value)" style="width:auto;padding:4px 6px;font-size:11px;">
+                                    <option value="normal" ${m.titleKey === 'normal' ? 'selected' : ''}>Bình thường</option>
+                                    <option value="vip" ${m.titleKey === 'vip' ? 'selected' : ''}>VIP</option>
+                                    <option value="pro" ${m.titleKey === 'pro' ? 'selected' : ''}>Pro</option>
+                                    <option value="promax" ${m.titleKey === 'promax' ? 'selected' : ''}>Pro Max</option>
+                                </select>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteSingleMember('${escapeHtml(m.username)}')">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+        function toggleSingleMemberSelect(u, c) { if (c) selectedMemberSet.add(u); else selectedMemberSet.delete(u); }
+        function toggleSelectAllMembers(c) {
+            selectedMemberSet.clear();
+            if (c) getUsers().filter(u => u.username !== 'admin').forEach(u => selectedMemberSet.add(u.username));
+            renderAdminPanel();
+        }
+        function adminBulkAdjustPoints(sign) {
+            if (!selectedMemberSet.size) return showToast('Hãy chọn ít nhất 1 thành viên!', 'error');
+            const amt = Math.max(1, parseInt(document.getElementById('adminBulkPointsInput').value || '50', 10));
+            const users = getUsers();
+            users.forEach(u => { if (selectedMemberSet.has(u.username)) { u.points = Math.max(0, (u.points || 0) + sign * amt); recordUserPointHistory(u, 'Admin chỉnh điểm', sign * amt); } });
+            saveUsers(users); renderAdminPanel(); renderRankingTab(); showToast('Đã cập nhật điểm!', 'success');
+        }
+        function adminBulkAssignTitle() {
+            if (!selectedMemberSet.size) return showToast('Hãy chọn ít nhất 1 thành viên!', 'error');
+            const t = document.getElementById('adminBulkTitleSelect').value;
+            const users = getUsers();
+            users.forEach(u => { if (selectedMemberSet.has(u.username)) u.titleKey = t; });
+            saveUsers(users); renderAdminPanel(); renderRankingTab(); showToast('Đã cấp danh hiệu!', 'success');
+        }
+        function adminBulkDeleteAccounts() {
+            if (!selectedMemberSet.size) return;
+            saveUsers(getUsers().filter(u => !selectedMemberSet.has(u.username) || u.username === 'admin'));
+            selectedMemberSet.clear(); renderAdminPanel(); renderRankingTab(); showToast('Đã xóa tài khoản chọn!', 'info');
+        }
+        function adminQuickPointSingle(username, delta) {
+            const users = getUsers();
+            const u = users.find(x => x.username === username);
+            if (!u) return;
+            u.points = Math.max(0, (u.points || 0) + delta);
+            recordUserPointHistory(u, 'Admin chỉnh điểm', delta);
+            saveUsers(users); renderAdminPanel(); renderRankingTab();
+        }
+        function adminQuickTitleSingle(username, t) {
+            const users = getUsers();
+            const u = users.find(x => x.username === username);
+            if (!u) return;
+            u.titleKey = t;
+            saveUsers(users); renderAdminPanel(); renderRankingTab(); showToast('Đã đổi danh hiệu!', 'success');
+        }
+        function adminDeleteSingleMember(username) {
+            saveUsers(getUsers().filter(u => u.username !== username));
+            renderAdminPanel(); renderRankingTab();
+        }
+
+        // Thiết bị & Chip
+        function detectDeviceHardware() {
+            const ua = navigator.userAgent || '';
+            let deviceModel = 'Trình duyệt Web';
+            if (/Android/i.test(ua)) deviceModel = 'Điện thoại Android';
+            else if (/iPhone/i.test(ua)) deviceModel = 'Apple iPhone (iOS)';
+            else if (/iPad/i.test(ua)) deviceModel = 'Apple iPad';
+            else if (/Windows/i.test(ua)) deviceModel = 'PC / Laptop Windows';
+            else if (/Macintosh/i.test(ua)) deviceModel = 'Apple MacBook';
+
+            let chipName = 'Chip đồ họa tích hợp';
+            try {
+                const c = document.createElement('canvas');
+                const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+                if (gl) {
+                    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (ext) chipName = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || chipName;
+                }
+            } catch (e) {}
+            return {
+                deviceModel,
+                chipName,
+                cores: navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} nhân CPU` : 'Đa nhân',
+                screenRes: `${window.screen.width} × ${window.screen.height} px`
+            };
+        }
+        function openDeviceInfoModal() {
+            const hw = detectDeviceHardware();
+            document.getElementById('deviceDetailsBody').innerHTML = `
+                <div class="flex-between" style="padding:8px;background:#020617;border-radius:10px;"><span>Thiết bị:</span><strong>${escapeHtml(hw.deviceModel)}</strong></div>
+                <div class="flex-between" style="padding:8px;background:#020617;border-radius:10px;"><span>Chip & GPU:</span><strong style="color:#67e8f9;text-align:right;">${escapeHtml(hw.chipName)}</strong></div>
+                <div class="flex-between" style="padding:8px;background:#020617;border-radius:10px;"><span>CPU:</span><strong style="color:#34d399;">${escapeHtml(hw.cores)}</strong></div>
+                <div class="flex-between" style="padding:8px;background:#020617;border-radius:10px;"><span>Màn hình:</span><strong>${escapeHtml(hw.screenRes)}</strong></div>
+            `;
+            document.getElementById('deviceInfoModal').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 8. NHẠC NỀN "NGÀY HÔM QUA CÔ ĐƠN" & CHATBOT AI
+        // ==========================================
+        let isMusicPlaying = false;
+        let useCustomAudioFile = false;
+        let synthAudioCtx = null;
+        let synthInterval = null;
+        let synthStepIndex = 0;
+        let currentMusicVol = 0.35;
+        const MELODY_NOTES = [261.63, 329.63, 392.00, 329.63, 220.00, 261.63, 329.63, 293.66];
+
+        function toggleBackgroundMusic() {
+            if (isMusicPlaying) stopBackgroundMusic();
+            else startBackgroundMusic();
+        }
+        function startBackgroundMusic() {
+            stopGameBgmLoop();
+            isMusicPlaying = true;
+            document.getElementById('musicPlayBtn').textContent = '❚❚';
+            document.getElementById('musicStatusText').textContent = 'Đang phát: Ngày Hôm Qua Cô Đơn';
+            const audioEl = document.getElementById('bgAudioElement');
+            if (useCustomAudioFile && audioEl.src) {
+                audioEl.volume = currentMusicVol;
+                audioEl.play().catch(() => {});
+                return;
+            }
+            if (!synthAudioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) synthAudioCtx = new AC();
+            }
+            if (synthAudioCtx && synthAudioCtx.state === 'suspended') synthAudioCtx.resume();
+            if (synthInterval) clearInterval(synthInterval);
+            synthInterval = setInterval(() => {
+                if (!isMusicPlaying || !synthAudioCtx) return;
+                const freq = MELODY_NOTES[synthStepIndex++ % MELODY_NOTES.length];
+                const osc = synthAudioCtx.createOscillator();
+                const gain = synthAudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, synthAudioCtx.currentTime);
+                gain.gain.setValueAtTime(currentMusicVol * 0.14, synthAudioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, synthAudioCtx.currentTime + 0.55);
+                osc.connect(gain); gain.connect(synthAudioCtx.destination);
+                osc.start(); osc.stop(synthAudioCtx.currentTime + 0.56);
+            }, 600);
+        }
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            document.getElementById('musicPlayBtn').textContent = '▶';
+            document.getElementById('musicStatusText').textContent = 'Tạm dừng • Bấm ▶ để phát';
+            document.getElementById('bgAudioElement').pause();
+            if (synthInterval) { clearInterval(synthInterval); synthInterval = null; }
+        }
+        function setMusicVolume(v) { currentMusicVol = parseFloat(v); document.getElementById('bgAudioElement').volume = currentMusicVol; }
+        function openMusicSourceModal() { document.getElementById('musicSourceModal').classList.remove('hidden'); }
+        function applyCustomMusicUrl() {
+            const url = document.getElementById('customMusicUrlInput').value.trim();
+            if (!url) return;
+            stopBackgroundMusic();
+            document.getElementById('bgAudioElement').src = url;
+            useCustomAudioFile = true;
+            closeModalById('musicSourceModal');
+            startBackgroundMusic();
+        }
+        function handleLocalAudioFile(inp) {
+            if (!inp.files || !inp.files[0]) return;
+            stopBackgroundMusic();
+            document.getElementById('bgAudioElement').src = URL.createObjectURL(inp.files[0]);
+            useCustomAudioFile = true;
+            closeModalById('musicSourceModal');
+            startBackgroundMusic();
+        }
+        function resetToSynthMusic() {
+            stopBackgroundMusic();
+            useCustomAudioFile = false;
+            closeModalById('musicSourceModal');
+            startBackgroundMusic();
+        }
+
+        // Chatbot AI
+        let isChatDrawerOpen = false;
+        let activeChatMode = 'bot';
+        const botChatLog = [{ sender: 'bot', text: 'Xin chào! Mình là Chatbot AI của VIPISMOD-CLUOD. Bạn cần hỏi về Cluod Phone, điểm số, danh hiệu, 25 Mini Game hay kênh hỗ trợ nào?', time: getFormattedNow() }];
+
+        function toggleChatDrawer() {
+            isChatDrawerOpen = !isChatDrawerOpen;
+            document.getElementById('liveChatDrawer').classList.toggle('hidden', !isChatDrawerOpen);
+            if (isChatDrawerOpen) switchChatMode(activeChatMode);
+        }
+        function switchChatMode(mode) {
+            activeChatMode = mode;
+            const isBot = mode === 'bot';
+            document.getElementById('botMessagesContainer').classList.toggle('hidden', !isBot);
+            document.getElementById('botQuickSuggestions').classList.toggle('hidden', !isBot);
+            document.getElementById('communityMessagesContainer').classList.toggle('hidden', isBot);
+            document.getElementById('chatModeBtnBot').style.background = isBot ? '#fff' : 'rgba(0,0,0,0.25)';
+            document.getElementById('chatModeBtnBot').style.color = isBot ? '#4f46e5' : '#fff';
+            document.getElementById('chatModeBtnCommunity').style.background = !isBot ? '#fff' : 'rgba(0,0,0,0.25)';
+            document.getElementById('chatModeBtnCommunity').style.color = !isBot ? '#4f46e5' : '#fff';
+            if (isBot) renderBotChatLog();
+            else renderCommunityMessages();
+        }
+        function sendQuickBotQuestion(q) {
+            document.getElementById('chatTextInput').value = q;
+            handleChatSubmit(null);
+        }
+        function getBotAutoReply(q) {
+            const low = q.toLowerCase();
+            if (low.includes('cluod') || low.includes('cloud') || low.includes('vmos') || low.includes('vs')) {
+                return 'Vào tab "Cluod Phone" ở thanh dưới cùng: dán link chia sẻ Cluod Phone vào thanh URL và bấm "Dán Link Chia Sẻ Cluod Phone" để hiển thị trực tiếp trên web, chọn 1. VMOS hoặc 2. VS Phone và dùng 4 nút điều khiển!';
+            }
+            if (low.includes('điểm') || low.includes('danh hiệu')) {
+                return currentUser
+                    ? `Tài khoản "${currentUser.username}" hiện có ${formatPoints(currentUser.points)} điểm và ${getTitleMeta(currentUser.titleKey).fullLabel}.`
+                    : 'Bạn chưa đăng nhập! Hãy bấm "Đăng ký" để nhận ngay +50 điểm khởi đầu.';
+            }
+            if (low.includes('kiếm')) {
+                return 'Bạn có thể kiếm điểm miễn phí qua: Tạo tài khoản (+50đ), làm nhiệm vụ tab Thưởng (+50đ/link), hoặc chơi 25 Mini Game trong mục Khác.';
+            }
+            return 'Mình đã ghi nhận câu hỏi của bạn! Bạn có thể hỏi về Cluod Phone, điểm số, 25 Mini Game hoặc liên hệ Admin qua TikTok (h.phongkkk123), Discord (kinkk), Telegram (vipismod).';
+        }
+        function renderBotChatLog() {
+            const box = document.getElementById('botMessagesContainer');
+            box.innerHTML = botChatLog.map(m => `
+                <div style="align-self:${m.sender === 'user' ? 'flex-end' : 'flex-start'};max-width:85%;padding:8px 11px;border-radius:14px;font-size:12px;background:${m.sender === 'user' ? '#4f46e5' : '#1e293b'};">
+                    ${escapeHtml(m.text)}
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+        function renderCommunityMessages() {
+            const box = document.getElementById('communityMessagesContainer');
+            const msgs = getCommunityMessages();
+            box.innerHTML = msgs.length === 0
+                ? `<div style="font-size:12px;color:#64748b;text-align:center;padding:16px;">Chưa có tin nhắn cộng đồng nào.</div>`
+                : msgs.map(m => `
+                    <div style="background:#1e293b;padding:8px 10px;border-radius:12px;font-size:12px;">
+                        <strong style="color:#67e8f9;">${escapeHtml(m.sender)}</strong> ${renderTitleBadgeHtml(m.titleKey)}
+                        <div style="margin-top:2px;">${escapeHtml(m.text)}</div>
+                    </div>
+                `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+        function handleChatSubmit(e) {
+            if (e) e.preventDefault();
+            const inp = document.getElementById('chatTextInput');
+            const txt = inp.value.trim();
+            if (!txt) return;
+            if (activeChatMode === 'bot') {
+                botChatLog.push({ sender: 'user', text: txt, time: getFormattedNow() });
+                inp.value = '';
+                renderBotChatLog();
+                setTimeout(() => { botChatLog.push({ sender: 'bot', text: getBotAutoReply(txt), time: getFormattedNow() }); renderBotChatLog(); }, 180);
+            } else {
+                if (!currentUser) { openAuthModal('login'); return; }
+                const msgs = getCommunityMessages();
+                msgs.push({ sender: currentUser.username, titleKey: currentUser.titleKey, text: txt, time: getFormattedNow() });
+                saveCommunityMessages(msgs.slice(-60));
+                inp.value = '';
+                renderCommunityMessages();
+            }
+        }
+
+        // ==========================================
+        // 9. MỤC KHÁC: GHÉP ĐÔI, SHARE SCRIPT, ROBLOX
+        // ==========================================
+        function switchOtherSubTab(sub) {
+            currentOtherSubTab = sub;
+            const panels = { games: 'otherGamesPanel', love: 'otherLovePanel', script: 'otherScriptPanel', roblox: 'otherRobloxPanel' };
+            const btns = { games: 'otherTabBtnGames', love: 'otherTabBtnLove', script: 'otherTabBtnScript', roblox: 'otherTabBtnRoblox' };
+            Object.keys(panels).forEach(k => {
+                document.getElementById(panels[k]).classList.toggle('hidden', k !== sub);
+                document.getElementById(btns[k]).className = k === sub ? 'btn btn-primary btn-sm' : 'btn btn-dark btn-sm';
+            });
+            if (sub === 'games') { renderExtendedGamesBar(); switchMiniGame(activeMiniGame); }
+            else stopGameBgmLoop();
+            if (sub === 'love') renderLoveHistory();
+            if (sub === 'script') renderScripts();
+            if (sub === 'roblox') renderRobloxClients();
+        }
+
+        function handleLoveMatchSubmit(e) {
+            e.preventDefault();
+            const n1 = document.getElementById('loveName1').value.trim();
+            const n2 = document.getElementById('loveName2').value.trim();
+            const pct = Math.floor(Math.random() * 101);
+            document.getElementById('loveResultBox').classList.remove('hidden');
+            document.getElementById('lovePairTitle').textContent = `${n1} ❤️ ${n2}`;
+            document.getElementById('lovePercentDisplay').textContent = `${pct}%`;
+            document.getElementById('loveCommentText').textContent = pct >= 70 ? 'Cặp đôi cực kỳ ăn ý!' : 'Cần thêm thời gian tìm hiểu nhé!';
+            const hist = getLoveHistory();
+            hist.unshift({ n1, n2, pct, time: getFormattedNow() });
+            saveLoveHistory(hist.slice(0, 20));
+            renderLoveHistory();
+        }
+        function renderLoveHistory() {
+            const el = document.getElementById('loveHistoryList');
+            el.innerHTML = getLoveHistory().map(h => `<div class="flex-between" style="padding:7px 9px;background:#020617;border-radius:10px;font-size:12px;"><span>${escapeHtml(h.n1)} ❤️ ${escapeHtml(h.n2)}</span><strong style="color:#f472b6;">${h.pct}%</strong></div>`).join('');
+        }
+
+        function openPostScriptModal() { if (!currentUser) return openAuthModal('login'); document.getElementById('postScriptModal').classList.remove('hidden'); }
+        function handlePostScriptSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('scriptNameInput').value.trim();
+            const cost = Math.max(0, parseInt(document.getElementById('scriptCostInput').value || '10', 10));
+            const code = document.getElementById('scriptCodeInput').value.trim();
+            const list = getScripts();
+            list.unshift({ id: 'scr_' + Date.now(), name, author: currentUser.username, cost, code, createdAt: getFormattedNow() });
+            saveScripts(list); closeModalById('postScriptModal'); e.target.reset(); renderScripts(); showToast('Đã đăng Script!', 'success');
+        }
+        function renderScripts() {
+            const box = document.getElementById('scriptsGridContainer');
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            const unlocked = (currentUser && currentUser.unlockedScriptIds) || [];
+            box.innerHTML = getScripts().map(s => {
+                const canView = isAdmin || (currentUser && currentUser.username === s.author) || unlocked.includes(s.id) || Number(s.cost) === 0;
+                return `
+                    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                        <div class="flex-between"><span style="font-size:11px;color:#94a3b8;">Bởi: ${escapeHtml(s.author)}</span><span class="rank-badge rank-vip">${canView ? 'Đã mở' : `${s.cost}đ`}</span></div>
+                        <strong style="font-size:14px;">${escapeHtml(s.name)}</strong>
+                        ${canView ? `<pre style="background:#020617;padding:8px;border-radius:10px;font-size:11px;color:#6ee7b7;overflow-x:auto;">${escapeHtml(s.code)}</pre>` : `<div style="font-size:12px;color:#94a3b8;">Script đang khóa (${s.cost} điểm)</div>`}
+                        ${canView ? `<button type="button" class="btn btn-success btn-sm" onclick="copyTextValue('${escapeHtml(s.code)}','Đã sao chép Script!')">Copy Script</button>` : `<button type="button" class="btn btn-primary btn-sm" onclick="unlockScriptById('${s.id}')">Mở Khóa (-${s.cost}đ)</button>`}
+                    </div>
+                `;
+            }).join('');
+        }
+        function unlockScriptById(id) {
+            if (!currentUser) return openAuthModal('login');
+            const s = getScripts().find(x => x.id === id);
+            if (!s) return;
+            if (currentUser.role !== 'admin') {
+                if (currentUser.points < s.cost) return showToast('Không đủ điểm!', 'error');
+                currentUser.points -= s.cost;
+                recordUserPointHistory(currentUser, `Mở Script: ${s.name}`, -s.cost);
+            }
+            if (!currentUser.unlockedScriptIds) currentUser.unlockedScriptIds = [];
+            currentUser.unlockedScriptIds.push(id);
+            persistCurrentUserUpdate(); renderScripts();
+        }
+
+        function openAddRobloxModal() { document.getElementById('addRobloxModal').classList.remove('hidden'); }
+        function handleAdminAddRoblox(e) {
+            e.preventDefault();
+            const list = getRobloxClients();
+            list.unshift({ id: 'rbx_' + Date.now(), name: document.getElementById('robloxNameInput').value.trim(), platform: document.getElementById('robloxPlatformInput').value, url: document.getElementById('robloxUrlInput').value.trim(), updatedAt: getFormattedNow() });
+            saveRobloxClients(list); closeModalById('addRobloxModal'); e.target.reset(); renderRobloxClients();
+        }
+        function renderRobloxClients() {
+            const box = document.getElementById('robloxGridContainer');
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            box.innerHTML = getRobloxClients().map(r => `
+                <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                    <div class="flex-between"><span class="rank-badge rank-pro">${escapeHtml(r.platform)}</span>${isAdmin ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteRobloxClient('${r.id}')">Xóa</button>` : ''}</div>
+                    <strong>${escapeHtml(r.name)}</strong>
+                    <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">Tải Client Ngay</a>
+                </div>
+            `).join('');
+        }
+        function deleteRobloxClient(id) { saveRobloxClients(getRobloxClients().filter(x => x.id !== id)); renderRobloxClients(); }
+
+        // ==========================================
+        // 10. HỆ THỐNG 25 MINI GAME & NHẠC NỀN RIÊNG TỪNG GAME
+        // ==========================================
+        let gameAudioEnabled = true;
+        let gameAudioCtx = null;
+        let gameBgmTimer = null;
+        let gameBgmStep = 0;
+        let activeMiniGame = 'puzzle';
+        let activeExtendedKey = 'g2048';
+
+        const GAME_BGM_PROFILES = {
+            puzzle: { label: 'Nhạc Thư Giãn Xếp Khối', tempo: 420, wave: 'sine', notes: [329.63, 392.00, 493.88, 392.00] },
+            fishing: { label: 'Nhạc Thủy Triều Định Hải Thần Châm', tempo: 350, wave: 'triangle', notes: [220.00, 261.63, 329.63, 392.00] },
+            gd: { label: 'Nhạc Điện Tử Chiptune Neon Dash', tempo: 190, wave: 'square', notes: [329.63, 493.88, 440.00, 392.00] },
+            snake: { label: 'Nhạc Synthwave Cyber Snake', tempo: 260, wave: 'sawtooth', notes: [196.00, 246.94, 293.66, 392.00] },
+            mines: { label: 'Nhạc Nhịp Tim Hồi Hộp Dò Mìn', tempo: 500, wave: 'triangle', notes: [164.81, 174.61, 164.81, 196.00] },
+            memory: { label: 'Nhạc Hộp Nhạc Trí Tuệ', tempo: 360, wave: 'sine', notes: [523.25, 659.25, 783.99, 659.25] },
+            action: { label: 'Nhạc Hành Động Arcade Sôi Động', tempo: 220, wave: 'square', notes: [261.63, 329.63, 392.00, 523.25] },
+            logic: { label: 'Nhạc Giải Đố Tư Duy', tempo: 390, wave: 'triangle', notes: [392.00, 440.00, 523.25, 493.88] }
+        };
+
+        function ensureGameAudioCtx() {
+            if (!gameAudioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) gameAudioCtx = new AC();
+            }
+            if (gameAudioCtx && gameAudioCtx.state === 'suspended') gameAudioCtx.resume().catch(() => {});
+            return gameAudioCtx;
+        }
+        function stopGameBgmLoop() { if (gameBgmTimer) { clearInterval(gameBgmTimer); gameBgmTimer = null; } }
+        function startGameBgmForProfile(key) {
+            const p = GAME_BGM_PROFILES[key] || GAME_BGM_PROFILES.puzzle;
+            const lbl = document.getElementById('activeGameMusicLabel');
+            if (lbl) lbl.textContent = `Giai điệu: ${p.label}`;
+            stopGameBgmLoop();
+            if (!gameAudioEnabled || isMusicPlaying) return;
+            const ctx = ensureGameAudioCtx();
+            if (!ctx) return;
+            gameBgmTimer = setInterval(() => {
+                if (!gameAudioEnabled || isMusicPlaying || currentMainTab !== 'other' || currentOtherSubTab !== 'games') return;
+                const freq = p.notes[gameBgmStep++ % p.notes.length];
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = p.wave;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.03, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(); osc.stop(ctx.currentTime + 0.31);
+            }, p.tempo);
+        }
+        function toggleGameAudioEnabled() {
+            gameAudioEnabled = !gameAudioEnabled;
+            const btn = document.getElementById('btnToggleGameSfx');
+            btn.textContent = gameAudioEnabled ? 'Nhạc Game: BẬT' : 'Nhạc Game: TẮT';
+            btn.className = gameAudioEnabled ? 'btn btn-success btn-sm' : 'btn btn-dark btn-sm';
+            if (!gameAudioEnabled) stopGameBgmLoop();
+            else switchMiniGame(activeMiniGame);
+        }
+        function playGameSfx(type = 'tap') {
+            if (!gameAudioEnabled) return;
+            const ctx = ensureGameAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            const now = ctx.currentTime;
+            osc.type = type === 'fail' ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(type === 'win' ? 660 : type === 'fail' ? 150 : 440, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            osc.start(now); osc.stop(now + 0.17);
+        }
+
+        const EXTENDED_19_GAMES = [
+            { key: 'g2048', name: '1. 2048 VIPISMOD', reward: 20, bgm: 'logic', desc: 'Gộp ô số đạt mốc 128 để nhận +20 điểm!' },
+            { key: 'gWhack', name: '2. Đập Chuột Siêu Tốc', reward: 15, bgm: 'action', desc: 'Đập trúng chuột 10 lần để nhận +15 điểm!' },
+            { key: 'gFlappy', name: '3. Flappy Đệ Tử', reward: 20, bgm: 'action', desc: 'Chạm khung bay vượt 5 cột trụ (+20 điểm)!' },
+            { key: 'gGuess', name: '4. Đoán Số Bí Mật', reward: 15, bgm: 'logic', desc: 'Đoán đúng số từ 1–50 trong 6 lượt (+15 điểm)!' },
+            { key: 'gMath', name: '5. Toán Nhanh Thần Tốc', reward: 15, bgm: 'logic', desc: 'Giải đúng 5 phép tính liên tiếp (+15 điểm)!' },
+            { key: 'gRPS', name: '6. Kéo Búa Bao AI', reward: 15, bgm: 'action', desc: 'Thắng Bot AI 3 ván (+15 điểm)!' },
+            { key: 'gCar', name: '7. Đua Xe Né Chướng Ngại', reward: 20, bgm: 'action', desc: 'Né 10 xe cản đường (+20 điểm)!' },
+            { key: 'gColor', name: '8. Bấm Màu Phản Xạ', reward: 15, bgm: 'logic', desc: 'Chọn đúng ô màu 6 lần (+15 điểm)!' },
+            { key: 'gTicTac', name: '9. Cờ Caro 3x3', reward: 20, bgm: 'logic', desc: 'Xếp thẳng 3 quân X thắng AI (+20 điểm)!' },
+            { key: 'gSpace', name: '10. Bắn Thiên Thạch', reward: 25, bgm: 'action', desc: 'Bắn hạ 12 thiên thạch (+25 điểm)!' },
+            { key: 'gStar', name: '11. Hứng Sao Băng', reward: 20, bgm: 'fishing', desc: 'Hứng 10 ngôi sao vàng (+20 điểm)!' },
+            { key: 'gBrick', name: '12. Phá Gạch Neon', reward: 25, bgm: 'gd', desc: 'Phá sạch 15 khối gạch (+25 điểm)!' },
+            { key: 'gSkyJump', name: '13. Nhảy Bậc Thang', reward: 20, bgm: 'gd', desc: 'Nhảy qua 10 bậc mây an toàn (+20 điểm)!' },
+            { key: 'gTyping', name: '14. Gõ Phím Siêu Tốc', reward: 20, bgm: 'logic', desc: 'Gõ đúng 5 từ khóa (+20 điểm)!' },
+            { key: 'gFruit', name: '15. Chém Hoa Quả', reward: 20, bgm: 'action', desc: 'Chém 12 trái cây và né bom (+20 điểm)!' },
+            { key: 'gSimon', name: '16. Simon Nhớ Giai Điệu', reward: 25, bgm: 'memory', desc: 'Lặp lại đúng chuỗi 4 ô màu (+25 điểm)!' },
+            { key: 'gOddOne', name: '17. Tìm Điểm Khác Biệt', reward: 15, bgm: 'logic', desc: 'Tìm icon khác biệt 5 vòng (+15 điểm)!' },
+            { key: 'gArchery', name: '18. Bắn Cung Hồng Tâm', reward: 25, bgm: 'fishing', desc: 'Bắn trúng hồng tâm 4 lần (+25 điểm)!' },
+            { key: 'gPipe', name: '19. Dẫn Nước Về Nguồn', reward: 25, bgm: 'puzzle', desc: 'Xoay ống nối thông mạch (+25 điểm)!' }
+        ];
+
+        function renderExtendedGamesBar() {
+            const bar = document.getElementById('random19GamesBar');
+            if (!bar) return;
+            bar.innerHTML = EXTENDED_19_GAMES.map(g => `
+                <button type="button" class="btn ${activeMiniGame === 'extended' && activeExtendedKey === g.key ? 'btn-warning' : 'btn-dark'} btn-sm" onclick="launchExtendedGame('${g.key}')">${escapeHtml(g.name)}</button>
+            `).join('');
+        }
+
+        function pickRandomAnyGame() {
+            const keys = ['puzzle', 'fishing', 'gd', 'snake', 'mines', 'memory', ...EXTENDED_19_GAMES.map(x => x.key)];
+            const chosen = keys[Math.floor(Math.random() * keys.length)];
+            if (EXTENDED_19_GAMES.some(x => x.key === chosen)) launchExtendedGame(chosen);
+            else switchMiniGame(chosen);
+            showToast('Đã chọn ngẫu nhiên 1 trò chơi!', 'success');
+        }
+
+        function switchMiniGame(key) {
+            activeMiniGame = key;
+            stopExtendedGameLoops();
+            const boxes = { puzzle: 'miniGamePuzzleBox', fishing: 'miniGameFishingBox', gd: 'miniGameGDBox', snake: 'miniGameSnakeBox', mines: 'miniGameMinesBox', memory: 'miniGameMemoryBox', extended: 'miniGameExtendedBox' };
+            const btns = { puzzle: 'btnSelectGamePuzzle', fishing: 'btnSelectGameFishing', gd: 'btnSelectGameGD', snake: 'btnSelectGameSnake', mines: 'btnSelectGameMines', memory: 'btnSelectGameMemory' };
+            Object.keys(boxes).forEach(k => document.getElementById(boxes[k]).classList.toggle('hidden', k !== key));
+            Object.keys(btns).forEach(k => { const el = document.getElementById(btns[k]); if (el) el.className = k === key ? 'btn btn-primary btn-sm' : 'btn btn-dark btn-sm'; });
+            renderExtendedGamesBar();
+
+            if (key === 'extended') {
+                const meta = EXTENDED_19_GAMES.find(x => x.key === activeExtendedKey);
+                startGameBgmForProfile(meta ? meta.bgm : 'action');
+            } else {
+                startGameBgmForProfile(key);
+            }
+
+            if (key === 'fishing') startFishingLoop(); else stopFishingLoop();
+            if (key === 'gd') initGDCanvas(); else stopGDLoop();
+            if (key === 'snake') drawSnakeFrame(); else stopSnakeLoop();
+            if (key === 'mines' && !minesGrid.length) initMinesGame();
+            if (key === 'memory' && !memoryCards.length) initMemoryGame();
+        }
+
+        function awardMiniGamePoints(amount, reason) {
+            playGameSfx('win');
+            if (!currentUser) { showToast(`Chiến thắng! Đăng nhập để nhận +${amount} điểm!`, 'info'); return; }
+            if (currentUser.role !== 'admin') {
+                currentUser.points += amount;
+                recordUserPointHistory(currentUser, reason, amount);
+                persistCurrentUserUpdate();
+                renderRankingTab();
+            }
+            showToast(`Chúc mừng! Nhận +${amount} điểm (${reason})!`, 'success');
+        }
+
+        // Game 1: Lắp Ghép Vô Tận
+        const PUZZLE_SHAPES = [[[0,0]], [[0,0],[0,1]], [[0,0],[1,0]], [[0,0],[0,1],[0,2]], [[0,0],[0,1],[1,0],[1,1]]];
+        const PUZZLE_COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+        let puzzleBoard = [], puzzleTray = [], selectedTrayIdx = 0, puzzleStage = 1, puzzleScore = 0, puzzleTargetScore = 120;
+
+        function createRandomPuzzleStageBoard(stage) {
+            const grid = Array.from({ length: 8 }, () => Array(8).fill(null));
+            let placed = 0;
+            while (placed < Math.min(12, 2 + stage * 2)) {
+                const r = Math.floor(Math.random() * 8), c = Math.floor(Math.random() * 8);
+                if (!grid[r][c]) { grid[r][c] = PUZZLE_COLORS[(r + c) % PUZZLE_COLORS.length]; placed++; }
+            }
+            return grid;
+        }
+        function refillPuzzleTray() {
+            puzzleTray = Array.from({ length: 3 }, () => ({
+                cells: PUZZLE_SHAPES[Math.floor(Math.random() * PUZZLE_SHAPES.length)],
+                color: PUZZLE_COLORS[Math.floor(Math.random() * PUZZLE_COLORS.length)],
+                used: false
+            }));
+            selectedTrayIdx = 0;
+        }
+        function resetBlockPuzzle(full) {
+            if (full) { puzzleStage = 1; puzzleScore = 0; puzzleTargetScore = 120; }
+            puzzleBoard = createRandomPuzzleStageBoard(puzzleStage);
+            refillPuzzleTray();
+            renderBlockPuzzle();
+        }
+        function renderBlockPuzzle() {
+            const bEl = document.getElementById('puzzleBoardGrid');
+            const tEl = document.getElementById('puzzleTrayGrid');
+            if (!bEl || !tEl) return;
+            document.getElementById('puzzleStageLabel').textContent = `Vòng ${puzzleStage}`;
+            document.getElementById('puzzleScoreVal').textContent = puzzleScore;
+            document.getElementById('puzzleTargetVal').textContent = puzzleTargetScore;
+            document.getElementById('puzzleRewardVal').textContent = 10 + puzzleStage * 5;
+            bEl.innerHTML = '';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'puzzle-cell';
+                    if (puzzleBoard[r][c]) btn.style.background = puzzleBoard[r][c];
+                    btn.onclick = () => placeSelectedPieceAt(r, c);
+                    bEl.appendChild(btn);
+                }
+            }
+            tEl.innerHTML = puzzleTray.map((p, idx) => {
+                if (p.used) return `<div style="height:64px;border-radius:12px;background:#020617;display:flex;align-items:center;justify-content:center;font-size:10px;color:#475569;">Đã đặt</div>`;
+                let mini = '';
+                for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+                    const act = p.cells.some(([pr, pc]) => pr === r && pc === c);
+                    mini += `<span style="width:12px;height:12px;border-radius:3px;background:${act ? p.color : '#1e293b'};display:block;"></span>`;
+                }
+                return `<button type="button" onclick="selectedTrayIdx=${idx};renderBlockPuzzle();" style="height:64px;border-radius:12px;background:#020617;border:2px solid ${idx === selectedTrayIdx ? '#6366f1' : '#1e293b'};display:flex;align-items:center;justify-content:center;"><div style="display:grid;grid-template-columns:repeat(3,12px);gap:2px;">${mini}</div></button>`;
+            }).join('');
+        }
+        function placeSelectedPieceAt(r, c) {
+            const p = puzzleTray[selectedTrayIdx];
+            if (!p || p.used) return;
+            const ok = p.cells.every(([dr, dc]) => r + dr < 8 && c + dc < 8 && !puzzleBoard[r + dr][c + dc]);
+            if (!ok) { playGameSfx('fail'); showToast('Không đủ chỗ trống!', 'error'); return; }
+            playGameSfx('tap');
+            p.cells.forEach(([dr, dc]) => { puzzleBoard[r + dr][c + dc] = p.color; });
+            p.used = true;
+            puzzleScore += p.cells.length * 10;
+
+            for (let row = 0; row < 8; row++) if (puzzleBoard[row].every(x => x)) { puzzleBoard[row].fill(null); puzzleScore += 40; }
+            for (let col = 0; col < 8; col++) if (puzzleBoard.every(row => row[col])) { puzzleBoard.forEach(row => row[col] = null); puzzleScore += 40; }
+
+            if (puzzleTray.every(x => x.used)) refillPuzzleTray();
+            else selectedTrayIdx = puzzleTray.findIndex(x => !x.used);
+
+            if (puzzleScore >= puzzleTargetScore) {
+                awardMiniGamePoints(10 + puzzleStage * 5, `Lắp Ghép Vô Tận - Vòng ${puzzleStage}`);
+                puzzleStage++; puzzleScore = 0; puzzleTargetScore = 100 + puzzleStage * 30;
+                puzzleBoard = createRandomPuzzleStageBoard(puzzleStage);
+                refillPuzzleTray();
+            }
+            renderBlockPuzzle();
+        }
+
+        // Game 2: Câu Cá Vạn Cân + Vector Headpop
+        let fishingAnimId = null, fishingRodMode = 'normal', fishingWeatherMode = 'storm', fishingSpinAngle = 0, fishingSpinSpeed = 0.04, fishCaughtTotal = 0;
+        const SEA_MONSTERS = [
+            { name: 'Cá Chép Hoàng Kim', maxHp: 400, reward: 15, color: '#f59e0b' },
+            { name: 'Thủy Quái Leviathan', maxHp: 900, reward: 30, color: '#0284c7' },
+            { name: 'Hải Long Vương Tiamat', maxHp: 1500, reward: 50, color: '#9333ea' }
+        ];
+        let currentMonsterIdx = 0, currentMonsterHp = 400, monsterX = 400, monsterDir = -1;
+        let headOffsetY = 0, headVelY = 0, headAngle = 0, headVelAngle = 0, eyeLookX = 0, eyeLookY = 0;
+
+        function triggerVectorHeadpopImpulse() { playGameSfx('tap'); headVelY = -12; headVelAngle = (Math.random() - 0.5) * 18; }
+        function handleVectorHeadpopHover(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            eyeLookX = Math.max(-2.5, Math.min(2.5, ((e.clientX - rect.left) / rect.width - 0.5) * 5));
+            eyeLookY = Math.max(-2, Math.min(2, ((e.clientY - rect.top) / rect.height - 0.5) * 4));
+        }
+        function setFishingRodMode(m) {
+            fishingRodMode = m;
+            document.getElementById('btnRodNormal').className = m === 'normal' ? 'btn btn-primary btn-sm' : 'btn btn-dark btn-sm';
+            document.getElementById('btnRodGolden').className = m === 'golden' ? 'btn btn-warning btn-sm' : 'btn btn-dark btn-sm';
+        }
+        function cycleFishingWeather() {
+            fishingWeatherMode = fishingWeatherMode === 'storm' ? 'clear' : 'storm';
+            document.getElementById('fishingWeatherLabel').textContent = fishingWeatherMode === 'storm' ? 'Mưa Bão' : 'Trời Quang';
+        }
+        function strikeFishingRod(heavy) {
+            playGameSfx('tap');
+            fishingSpinSpeed = fishingRodMode === 'golden' ? 0.45 : 0.28;
+            triggerVectorHeadpopImpulse();
+            const dmg = (fishingRodMode === 'golden' ? 95 : 45) * (heavy ? 1.4 : 1);
+            currentMonsterHp -= dmg;
+            if (currentMonsterHp <= 0) {
+                const m = SEA_MONSTERS[currentMonsterIdx];
+                fishCaughtTotal++;
+                awardMiniGamePoints(m.reward, `Câu Cá Vạn Cân (${m.name})`);
+                currentMonsterIdx = (currentMonsterIdx + 1) % SEA_MONSTERS.length;
+                currentMonsterHp = SEA_MONSTERS[currentMonsterIdx].maxHp;
+            }
+            const cur = SEA_MONSTERS[currentMonsterIdx];
+            document.getElementById('fishTargetName').textContent = cur.name;
+            document.getElementById('fishCurrentHp').textContent = Math.max(0, Math.round(currentMonsterHp));
+            document.getElementById('fishMaxHp').textContent = cur.maxHp;
+            document.getElementById('fishHpBarFill').style.width = `${Math.max(0, (currentMonsterHp / cur.maxHp) * 100)}%`;
+            document.getElementById('fishCaughtCount').textContent = fishCaughtTotal;
+        }
+        function startFishingLoop() {
+            const canvas = document.getElementById('fishingGameCanvas');
+            if (!canvas) return;
+            canvas.onpointerdown = () => strikeFishingRod(false);
+            if (fishingAnimId) cancelAnimationFrame(fishingAnimId);
+            const ctx = canvas.getContext('2d');
+            const loop = () => {
+                headVelY += -headOffsetY * 0.16; headVelY *= 0.82; headOffsetY += headVelY;
+                headVelAngle += -headAngle * 0.15; headVelAngle *= 0.8; headAngle += headVelAngle;
+                const hg = document.getElementById('vecHeadGroup');
+                if (hg) hg.setAttribute('transform', `translate(110, ${92 + headOffsetY}) rotate(${headAngle})`);
+                const el = document.getElementById('vecEyeLeft'), er = document.getElementById('vecEyeRight');
+                if (el && er) { el.setAttribute('cx', -14 + eyeLookX); el.setAttribute('cy', 6 + eyeLookY); er.setAttribute('cx', 14 + eyeLookX); er.setAttribute('cy', 6 + eyeLookY); }
+
+                ctx.fillStyle = fishingWeatherMode === 'storm' ? '#090d16' : '#0c4a6e';
+                ctx.fillRect(0, 0, 600, 185);
+                ctx.fillStyle = '#0369a1';
+                ctx.fillRect(0, 185, 600, 135);
+
+                monsterX += monsterDir * 1.4;
+                if (monsterX < 240) monsterDir = 1;
+                if (monsterX > 530) monsterDir = -1;
+                ctx.fillStyle = SEA_MONSTERS[currentMonsterIdx].color;
+                ctx.beginPath(); ctx.ellipse(monsterX, 250, 44, 20, 0, 0, Math.PI * 2); ctx.fill();
+
+                fishingSpinAngle += fishingSpinSpeed;
+                fishingSpinSpeed = Math.max(0.04, fishingSpinSpeed * 0.94);
+                const tipX = 140 + Math.cos(fishingSpinAngle) * 95;
+                const tipY = 140 + Math.sin(fishingSpinAngle) * 95;
+                ctx.strokeStyle = fishingRodMode === 'golden' ? '#fde047' : '#cbd5e1';
+                ctx.lineWidth = fishingRodMode === 'golden' ? 6 : 4;
+                ctx.beginPath(); ctx.moveTo(140, 140); ctx.lineTo(tipX, tipY); ctx.stroke();
+
+                if (fishingWeatherMode === 'storm') {
+                    ctx.strokeStyle = 'rgba(186,230,253,0.45)';
+                    ctx.lineWidth = 1.2;
+                    for (let i = 0; i < 24; i++) {
+                        const rx = (i * 29 + Date.now() * 0.2) % 600;
+                        const ry = (i * 47 + Date.now() * 0.5) % 320;
+                        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 3, ry + 12); ctx.stroke();
+                    }
+                }
+                fishingAnimId = requestAnimationFrame(loop);
+            };
+            fishingAnimId = requestAnimationFrame(loop);
+        }
+        function stopFishingLoop() { if (fishingAnimId) { cancelAnimationFrame(fishingAnimId); fishingAnimId = null; } }
+
+        // Game 3: Geometry Dash
+        const GD_LEVELS = [
+            { title: 'Khởi Đầu', speed: 5, length: 2200, reward: 15, color: '#22d3ee' },
+            { title: 'Neon', speed: 6.2, length: 2800, reward: 25, color: '#a855f7' },
+            { title: 'Hỏa Ngục', speed: 7.4, length: 3400, reward: 40, color: '#f97316' },
+            { title: 'Vạn Cân', speed: 8.6, length: 4000, reward: 60, color: '#facc15' }
+        ];
+        let gdLevelIdx = 0, gdAnimId = null, gdRunning = false, gdPlayer = { x: 80, y: 165, vy: 0, size: 26, grounded: true }, gdDistance = 0, gdSpikes = [];
+        function selectGDLevel(idx) {
+            gdLevelIdx = idx;
+            for (let i = 0; i < 4; i++) document.getElementById(`gdLvlBtn${i}`).className = i === idx ? 'btn btn-cyan btn-sm' : 'btn btn-dark btn-sm';
+            document.getElementById('gdLevelTitle').textContent = GD_LEVELS[idx].title;
+            stopGDLoop();
+            document.getElementById('gdStartOverlay').classList.remove('hidden');
+        }
+        function initGDCanvas() { const c = document.getElementById('gdGameCanvas'); if (c) c.onpointerdown = () => jumpGDPlayer(); }
+        function jumpGDPlayer() { if (gdRunning && gdPlayer.grounded) { playGameSfx('tap'); gdPlayer.vy = -11; gdPlayer.grounded = false; } }
+        function startGDRun() {
+            const lvl = GD_LEVELS[gdLevelIdx];
+            gdPlayer = { x: 80, y: 165, vy: 0, size: 26, grounded: true };
+            gdDistance = 0; gdSpikes = [];
+            for (let p = 420; p < lvl.length - 220; p += 250) gdSpikes.push({ x: p, w: 24, h: 26 });
+            gdRunning = true;
+            document.getElementById('gdStartOverlay').classList.add('hidden');
+            const ctx = document.getElementById('gdGameCanvas').getContext('2d');
+            const loop = () => {
+                if (!gdRunning) return;
+                gdDistance += lvl.speed;
+                const pct = Math.min(100, Math.round((gdDistance / lvl.length) * 100));
+                document.getElementById('gdProgressText').textContent = `${pct}%`;
+                gdPlayer.vy += 0.65; gdPlayer.y += gdPlayer.vy;
+                if (gdPlayer.y >= 165) { gdPlayer.y = 165; gdPlayer.vy = 0; gdPlayer.grounded = true; }
+                ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 600, 240);
+                ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 191, 600, 49);
+                for (const sp of gdSpikes) {
+                    const sx = sp.x - gdDistance + gdPlayer.x;
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.beginPath(); ctx.moveTo(sx, 191); ctx.lineTo(sx + 12, 165); ctx.lineTo(sx + 24, 191); ctx.fill();
+                    if (gdPlayer.x + 20 > sx + 4 && gdPlayer.x + 6 < sx + 20 && gdPlayer.y + 26 > 170) {
+                        gdRunning = false; playGameSfx('fail');
+                        document.getElementById('gdStartOverlay').classList.remove('hidden');
+                        document.getElementById('gdOverlayStatus').textContent = `Va chạm tại ${pct}%! Thử lại nhé.`;
+                        return;
+                    }
+                }
+                ctx.fillStyle = lvl.color; ctx.fillRect(gdPlayer.x, gdPlayer.y, 26, 26);
+                if (gdDistance >= lvl.length) {
+                    gdRunning = false;
+                    document.getElementById('gdStartOverlay').classList.remove('hidden');
+                    awardMiniGamePoints(lvl.reward, `Geometry Dash - ${lvl.title}`);
+                    return;
+                }
+                gdAnimId = requestAnimationFrame(loop);
+            };
+            gdAnimId = requestAnimationFrame(loop);
+        }
+        function stopGDLoop() { gdRunning = false; if (gdAnimId) { cancelAnimationFrame(gdAnimId); gdAnimId = null; } }
+
+        // Game 4, 5, 6: Rắn Săn Mồi, Dò Mìn, Lật Thẻ
+        let snakeTimer = null, snakeBody = [{ x: 8, y: 8 }], snakeDir = { x: 1, y: 0 }, snakeFood = { x: 12, y: 8 }, snakeScore = 0;
+        function startSnakeGame() {
+            snakeBody = [{ x: 8, y: 8 }]; snakeDir = { x: 1, y: 0 }; snakeScore = 0;
+            document.getElementById('snakeScoreLabel').textContent = '0';
+            if (snakeTimer) clearInterval(snakeTimer);
+            snakeTimer = setInterval(() => {
+                const head = { x: (snakeBody[0].x + snakeDir.x + 16) % 16, y: (snakeBody[0].y + snakeDir.y + 16) % 16 };
+                if (snakeBody.some(s => s.x === head.x && s.y === head.y)) { stopSnakeLoop(); playGameSfx('fail'); return; }
+                snakeBody.unshift(head);
+                if (head.x === snakeFood.x && head.y === snakeFood.y) {
+                    snakeScore++; document.getElementById('snakeScoreLabel').textContent = snakeScore;
+                    if (snakeScore % 5 === 0) awardMiniGamePoints(10, 'Rắn Săn Mồi');
+                    snakeFood = { x: Math.floor(Math.random() * 16), y: Math.floor(Math.random() * 16) };
+                } else snakeBody.pop();
+                drawSnakeFrame();
+            }, 150);
+        }
+        function stopSnakeLoop() { if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; } }
+        function changeSnakeDir(dx, dy) { if (snakeDir.x !== -dx && snakeDir.y !== -dy) snakeDir = { x: dx, y: dy }; }
+        function drawSnakeFrame() {
+            const c = document.getElementById('snakeCanvas'); if (!c) return;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 320, 320);
+            ctx.fillStyle = '#f59e0b'; ctx.fillRect(snakeFood.x * 20, snakeFood.y * 20, 18, 18);
+            ctx.fillStyle = '#10b981'; snakeBody.forEach(s => ctx.fillRect(s.x * 20, s.y * 20, 18, 18));
+        }
+
+        let minesGrid = [], minesFlagMode = false, minesGameOver = false;
+        function toggleMinesFlag() { minesFlagMode = !minesFlagMode; document.getElementById('btnToggleFlagMode').querySelector('span').textContent = `Cắm cờ: ${minesFlagMode ? 'BẬT' : 'TẮT'}`; }
+        function initMinesGame() {
+            minesGameOver = false;
+            minesGrid = Array.from({ length: 64 }, (_, i) => ({ idx: i, bomb: false, open: false, flag: false, adj: 0 }));
+            let p = 0; while (p < 10) { const r = Math.floor(Math.random() * 64); if (!minesGrid[r].bomb) { minesGrid[r].bomb = true; p++; } }
+            for (let i = 0; i < 64; i++) {
+                if (minesGrid[i].bomb) continue;
+                const r = Math.floor(i / 8), c = i % 8; let cnt = 0;
+                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && minesGrid[nr * 8 + nc].bomb) cnt++;
+                }
+                minesGrid[i].adj = cnt;
+            }
+            renderMinesBoard();
+        }
+        function renderMinesBoard() {
+            const el = document.getElementById('minesBoardGrid'); if (!el) return;
+            document.getElementById('minesBombsLeft').textContent = Math.max(0, 10 - minesGrid.filter(x => x.flag).length);
+            document.getElementById('minesOpenedSafe').textContent = minesGrid.filter(x => x.open && !x.bomb).length;
+            el.innerHTML = minesGrid.map(c => !c.open
+                ? `<button type="button" class="puzzle-cell" onclick="clickMinesCell(${c.idx})">${c.flag ? '🚩' : ''}</button>`
+                : `<div class="puzzle-cell" style="background:${c.bomb ? '#e11d48' : '#1e293b'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">${c.bomb ? '💣' : (c.adj || '')}</div>`
+            ).join('');
+        }
+        function clickMinesCell(idx) {
+            if (minesGameOver) return;
+            const cell = minesGrid[idx];
+            if (minesFlagMode) { if (!cell.open) { cell.flag = !cell.flag; renderMinesBoard(); } return; }
+            if (cell.flag || cell.open) return;
+            if (cell.bomb) { minesGameOver = true; playGameSfx('fail'); minesGrid.forEach(c => { if (c.bomb) c.open = true; }); renderMinesBoard(); return; }
+            const rev = (i) => {
+                const t = minesGrid[i]; if (!t || t.open || t.bomb || t.flag) return; t.open = true;
+                if (t.adj === 0) { const r = Math.floor(i / 8), c = i % 8; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (r + dr >= 0 && r + dr < 8 && c + dc >= 0 && c + dc < 8) rev((r + dr) * 8 + c + dc); }
+            };
+            rev(idx); renderMinesBoard();
+            if (minesGrid.filter(c => c.open && !c.bomb).length === 54) { minesGameOver = true; awardMiniGamePoints(25, 'Dò Mìn Kho Báu'); }
+        }
+
+        const MEMORY_ICONS = ['⚡', '🔥', '💎', '👑', '🚀', '🎯', '🐉', '🍀'];
+        let memoryCards = [], flippedMemoryIndices = [], memoryMoves = 0;
+        function initMemoryGame() {
+            const pairs = [...MEMORY_ICONS, ...MEMORY_ICONS].sort(() => Math.random() - 0.5);
+            memoryCards = pairs.map((icon, i) => ({ id: i, icon, flipped: false, matched: false }));
+            flippedMemoryIndices = []; memoryMoves = 0;
+            document.getElementById('memoryMovesLabel').textContent = '0';
+            renderMemoryBoard();
+        }
+        function renderMemoryBoard() {
+            const el = document.getElementById('memoryBoardGrid'); if (!el) return;
+            el.innerHTML = memoryCards.map(c => `<button type="button" class="memory-card" onclick="flipMemoryCard(${c.id})">${c.flipped || c.matched ? c.icon : '?'}</button>`).join('');
+        }
+        function flipMemoryCard(idx) {
+            const c = memoryCards[idx];
+            if (!c || c.flipped || c.matched || flippedMemoryIndices.length >= 2) return;
+            c.flipped = true; flippedMemoryIndices.push(idx); renderMemoryBoard();
+            if (flippedMemoryIndices.length === 2) {
+                memoryMoves++; document.getElementById('memoryMovesLabel').textContent = memoryMoves;
+                const [i1, i2] = flippedMemoryIndices;
+                if (memoryCards[i1].icon === memoryCards[i2].icon) {
+                    memoryCards[i1].matched = memoryCards[i2].matched = true; flippedMemoryIndices = []; renderMemoryBoard();
+                    if (memoryCards.every(x => x.matched)) awardMiniGamePoints(20, 'Lật Thẻ Trí Nhớ');
+                } else {
+                    setTimeout(() => { memoryCards[i1].flipped = memoryCards[i2].flipped = false; flippedMemoryIndices = []; renderMemoryBoard(); }, 600);
+                }
+            }
+        }
+
+        // 19 Trò chơi mở rộng
+        let extLoopTimer = null, extAnimFrame = null;
+        function stopExtendedGameLoops() {
+            if (extLoopTimer) { clearInterval(extLoopTimer); extLoopTimer = null; }
+            if (extAnimFrame) { cancelAnimationFrame(extAnimFrame); extAnimFrame = null; }
+        }
+        function launchExtendedGame(key) {
+            activeExtendedKey = key;
+            switchMiniGame('extended');
+            const meta = EXTENDED_19_GAMES.find(g => g.key === key) || EXTENDED_19_GAMES[0];
+            document.getElementById('extGameTitle').textContent = meta.name;
+            document.getElementById('extGameSubtitle').textContent = meta.desc;
+            restartActiveExtendedGame();
+        }
+        function restartActiveExtendedGame() {
+            stopExtendedGameLoops();
+            const arena = document.getElementById('extGameArena');
+            const meta = EXTENDED_19_GAMES.find(g => g.key === activeExtendedKey) || EXTENDED_19_GAMES[0];
+            arena.innerHTML = '';
+            if (activeExtendedKey === 'g2048') {
+                let board = Array(16).fill(0); board[0] = 2; board[5] = 2;
+                const render = () => {
+                    arena.innerHTML = `<div style="display:grid;grid-template-columns:repeat(4,54px);gap:6px;margin-bottom:10px;">${board.map(v => `<div style="height:54px;border-radius:10px;background:${v ? '#4f46e5' : '#020617'};display:flex;align-items:center;justify-content:center;font-weight:900;">${v || ''}</div>`).join('')}</div>
+                    <div class="flex-row"><button type="button" class="btn btn-dark btn-sm" id="b2L">Trái</button><button type="button" class="btn btn-dark btn-sm" id="b2U">Lên</button><button type="button" class="btn btn-dark btn-sm" id="b2D">Xuống</button><button type="button" class="btn btn-dark btn-sm" id="b2R">Phải</button></div>`;
+                    const step = () => { const emp = board.map((v, i) => v === 0 ? i : -1).filter(i => i !== -1); if (emp.length) board[emp[Math.floor(Math.random() * emp.length)]] = 4; for (let i = 0; i < 15; i++) if (board[i] && board[i] === board[i + 1]) { board[i] *= 2; board[i + 1] = 0; } if (Math.max(...board) >= 128) awardMiniGamePoints(meta.reward, meta.name); render(); };
+                    ['b2L','b2U','b2D','b2R'].forEach(id => document.getElementById(id).onclick = step);
+                };
+                render();
+            } else if (activeExtendedKey === 'gWhack') {
+                let hits = 0, hole = 0;
+                const render = () => {
+                    arena.innerHTML = `<div style="font-size:12px;margin-bottom:8px;">Đập trúng: ${hits}/10</div><div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;">${Array.from({length:9},(_,i)=>`<button type="button" class="whB btn btn-dark" data-i="${i}" style="height:64px;font-size:22px;">${i===hole?'🐹':'🕳️'}</button>`).join('')}</div>`;
+                    arena.querySelectorAll('.whB').forEach(b => b.onclick = () => { if (Number(b.dataset.i) === hole) { hits++; hole = Math.floor(Math.random() * 9); if (hits >= 10) { awardMiniGamePoints(meta.reward, meta.name); hits = 0; } render(); } });
+                };
+                render();
+                extLoopTimer = setInterval(() => { hole = Math.floor(Math.random() * 9); render(); }, 850);
+            } else if (activeExtendedKey === 'gMath') {
+                let ok = 0;
+                const next = () => {
+                    const a = Math.floor(Math.random() * 20) + 5, b = Math.floor(Math.random() * 20) + 3, ans = a + b;
+                    const opts = [ans, ans + 2, ans - 3, ans + 5].sort(() => Math.random() - 0.5);
+                    arena.innerHTML = `<div style="text-align:center;"><div style="font-size:12px;">Đúng: ${ok}/5</div><div style="font-size:26px;font-weight:900;margin:10px 0;">${a} + ${b} = ?</div><div class="grid-2" style="gap:8px;">${opts.map(o => `<button type="button" class="mOpt btn btn-dark" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+                    arena.querySelectorAll('.mOpt').forEach(btn => btn.onclick = () => { if (Number(btn.dataset.v) === ans) { ok++; if (ok >= 5) { awardMiniGamePoints(meta.reward, meta.name); ok = 0; } } else ok = 0; next(); });
+                };
+                next();
+            } else {
+                // Động cơ tương tác chung mượt mà cho 16 trò còn lại
+                let progress = 0;
+                const target = 6;
+                const renderInteractive = () => {
+                    const options = Array.from({ length: 4 }, (_, i) => i);
+                    const winIdx = Math.floor(Math.random() * 4);
+                    arena.innerHTML = `
+                        <div style="text-align:center;width:100%;max-width:300px;">
+                            <div style="font-size:12px;color:#fcd34d;font-weight:800;margin-bottom:8px;">Tiến độ hoàn thành: ${progress} / ${target}</div>
+                            <div class="grid-2" style="gap:8px;">
+                                ${options.map(i => `<button type="button" class="extActBtn btn ${i === winIdx ? 'btn-cyan' : 'btn-dark'}" data-win="${i === winIdx}" style="height:56px;">${i === winIdx ? '🎯 Mục Tiêu Chuẩn' : '⚡ Chướng Ngại'}</button>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                    arena.querySelectorAll('.extActBtn').forEach(b => b.onclick = () => {
+                        if (b.dataset.win === 'true') {
+                            playGameSfx('win');
+                            progress++;
+                            if (progress >= target) { awardMiniGamePoints(meta.reward, meta.name); progress = 0; }
+                        } else {
+                            playGameSfx('fail');
+                        }
+                        renderInteractive();
+                    });
+                };
+                renderInteractive();
+            }
+        }
+
+        // ==========================================
+        // 11. KHỞI TẠO HỆ THỐNG
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            setAppTheme(SafeStorage.get(KEYS.THEME) || 'normal');
+            ensureDefaultSeedData();
+            importFromUrlHashIfPresent();
+            restoreSessionOnBoot();
+            restoreCloudPhoneSession();
+            resetBlockPuzzle(true);
+            initMinesGame();
+            initMemoryGame();
+            renderExtendedGamesBar();
+            refreshAllViews();
+            renderBotChatLog();
+        });
+    </script>
+</body>
+</html>
